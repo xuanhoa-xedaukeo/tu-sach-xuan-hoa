@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tủ Sách &amp; Giới Thiệu Sách — XUÂN HOÀ XE ĐẦU KÉO</title>
+  <meta name="description" content="Tủ sách tuyển chọn và ghi chú cảm nhận về phát triển bản thân, sống khoẻ và kinh doanh — XUÂN HOÀ XE ĐẦU KÉO." />
+  <meta property="og:title" content="Tủ Sách &amp; Giới Thiệu Sách — XUÂN HOÀ XE ĐẦU KÉO" />
+  <meta property="og:description" content="Khám phá những cuốn sách hay về phát triển bản thân, sống khoẻ và kinh doanh cùng ghi chú cảm nhận." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B365D'/%3E%3Cpath d='M16 18h14a6 6 0 0 1 6 6v24a4 4 0 0 0-4-4H16z' fill='%23F59E0B'/%3E%3Cpath d='M48 18H34a6 6 0 0 0-6 6v24a4 4 0 0 1 4-4h16z' fill='%23FDE68A'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" id="brandHome">
+        <span class="brand-icon" aria-hidden="true">📚</span>
+        <span class="brand-text">
+          <strong>Tủ Sách &amp; Giới Thiệu Sách</strong>
+          <small>XUÂN HOÀ XE ĐẦU KÉO</small>
+        </span>
+      </a>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối">
+        <span id="themeIcon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1>Những cuốn sách đáng đọc</h1>
+        <p class="hero-sub">
+          Tuyển chọn sách hay về <strong>phát triển bản thân</strong>, <strong>sống khoẻ</strong> và <strong>kinh doanh</strong> — kèm ghi chú cảm nhận từ <strong>XUÂN HOÀ XE ĐẦU KÉO</strong>.
+        </p>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="searchInput" placeholder="Tìm theo tên sách, tác giả, nhà xuất bản hoặc chủ đề..." autocomplete="off" />
+            <button type="button" id="clearSearch" class="clear-btn" aria-label="Xoá tìm kiếm" hidden>×</button>
+          </div>
+
+          <select id="sortSelect" class="sort-select" aria-label="Sắp xếp sách">
+            <option value="featured">Sắp xếp: Nổi bật</option>
+            <option value="rating">Đánh giá cao nhất</option>
+            <option value="newest">Mới xuất bản nhất</option>
+            <option value="title">Tên sách (A → Z)</option>
+          </select>
+        </div>
+
+        <div class="tag-bar" id="tagBar" role="group" aria-label="Lọc theo thể loại"></div>
+      </div>
+    </section>
+
+    <section class="container catalog-section">
+      <div class="catalog-meta">
+        <span id="resultCount">Đang tải danh sách sách...</span>
+        <span class="meta-hint">Bấm vào bìa sách để xem chi tiết &amp; cảm nhận</span>
+      </div>
+
+      <div class="book-grid" id="bookGrid"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-icon">📖</div>
+        <h3>Không tìm thấy cuốn sách phù hợp</h3>
+        <p>Thử từ khóa khác hoặc bấm xem tất cả chủ đề nhé.</p>
+        <button type="button" class="btn-primary" id="resetFilters">Xem tất cả sách</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Tủ Sách &amp; Giới Thiệu Sách — XUÂN HOÀ XE ĐẦU KÉO</strong></p>
+      <p class="footer-note">Chia sẻ tri thức, vững bước trên mọi cung đường.</p>
+    </div>
+  </footer>
+
+  <!-- Modal chi tiet sach -->
+  <div class="modal-backdrop" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Đóng">×</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
