@@ -13,6 +13,9 @@
   let currentUtterance = null;
   let currentModalBookId = null;
   let currentFlipPage = 0;
+  let currentChapterIdx = 0;
+  let autoNextBook = true;
+  let speechSessionId = 0;
 
   const speeds = [0.85, 1.0, 1.25, 1.5];
 
@@ -42,6 +45,7 @@
   const dockEq = document.getElementById("dockEq");
   const dockPlayPause = document.getElementById("dockPlayPause");
   const dockSpeed = document.getElementById("dockSpeed");
+  const dockAutoNext = document.getElementById("dockAutoNext");
   const dockOpenBook = document.getElementById("dockOpenBook");
   const dockStop = document.getElementById("dockStop");
 
@@ -100,10 +104,31 @@
     );
   }
 
-  function buildSpeechText(book) {
+  function buildChapters(book) {
     const author = (book.authors || []).join(", ");
-    const desc = stripHtml(book.description);
-    return `Sách: ${book.title}. Tác giả: ${author}. ${desc}. Cảm ơn bạn đã lắng nghe tại Tủ Sách Xuân Hoà Xe Đầu Kéo.`;
+    const plain = stripHtml(book.description);
+    const noteIdx = plain.indexOf("Ghi chú cảm nhận");
+    const intro = noteIdx > 0 ? plain.slice(0, noteIdx).trim() : plain;
+    const note = noteIdx > 0 ? plain.slice(noteIdx).trim() : "Một cuốn sách giá trị rất đáng để lắng nghe và suy ngẫm.";
+    const tagsText = (book.tags || []).join(", ");
+    return [
+      {
+        label: "Phần 1: Giới thiệu",
+        text: `Cuốn sách ${book.title}, tác giả ${author}. ${intro}`,
+      },
+      {
+        label: "Phần 2: Điểm nhấn",
+        text: `Điểm nhấn của cuốn sách. Được đánh giá ${book.rating} trên 5 sao. Thuộc chủ đề: ${tagsText || "Tuyển chọn"}. Đây là cuốn sách phù hợp để bạn nghe khi thư giãn cuối ngày hoặc trên những chặng đường dài.`,
+      },
+      {
+        label: "Phần 3: Cảm nhận",
+        text: `${note}. Mỗi cuốn sách hay là một người bạn đồng hành tin cậy giúp mình vững tâm và sáng suốt hơn.`,
+      },
+      {
+        label: "Phần 4: Xuất bản",
+        text: `Thông tin xuất bản. Nhà xuất bản: ${book.publisher || "Đang cập nhật"}. Ngày phát hành: ${formatDate(book.pubdate)}. Cảm ơn bạn đã lắng nghe tại Tủ Sách Xuân Hoà Xe Đầu Kéo.`,
+      },
+    ];
   }
 
   function updateAudioUI() {
@@ -114,17 +139,17 @@
       dockTitle.textContent = audioBook.title;
       dockAuthor.textContent =
         isPlaying && !isPaused
-          ? `Đang đọc • ${(audioBook.authors || []).join(", ")}`
-          : `Đang tạm dừng • ${(audioBook.authors || []).join(", ")}`;
+          ? `Phần ${currentChapterIdx + 1}/4 • ${(audioBook.authors || []).join(", ")}`
+          : `Đang tạm dừng • Phần ${currentChapterIdx + 1}/4`;
       dockPlayPause.textContent = isPlaying && !isPaused ? "⏸" : "▶";
       dockSpeed.textContent = `${playbackRate.toFixed(playbackRate === 1 || playbackRate === 1.5 ? 1 : 2)}x`;
+      if (dockAutoNext) dockAutoNext.classList.toggle("is-active", autoNextBook);
       dockEq.classList.toggle("paused", !isPlaying || isPaused);
     } else {
       audioDock.hidden = true;
       document.body.classList.remove("audio-active");
     }
 
-    // Cap nhat nut nghe tren the sach
     document.querySelectorAll(".btn-card-audio").forEach((btn) => {
       const id = Number(btn.getAttribute("data-audio-id"));
       const active = audioBook && audioBook.id === id && isPlaying && !isPaused;
@@ -132,7 +157,6 @@
       btn.innerHTML = active ? "⏸ Đang đọc" : "🎧 Nghe";
     });
 
-    // Cap nhat nut nghe trong modal neu dang mo
     const modalBtn = document.getElementById("modalAudioPlay");
     const modalStatus = document.getElementById("modalAudioStatus");
     const modalSpeedBtn = document.getElementById("modalAudioSpeed");
@@ -140,24 +164,29 @@
       const thisActive = audioBook && audioBook.id === currentModalBookId && isPlaying && !isPaused;
       const thisPaused = audioBook && audioBook.id === currentModalBookId && isPaused;
       modalBtn.textContent = thisActive
-        ? "⏸ Tạm dừng đọc"
+        ? `⏸ Tạm dừng (Phần ${currentChapterIdx + 1}/4)`
         : thisPaused
-        ? "▶ Tiếp tục nghe"
-        : "🎧 Nghe Sách Nói";
+        ? `▶ Tiếp tục (Phần ${currentChapterIdx + 1}/4)`
+        : "▶ Nghe trọn 4 phần";
       if (modalStatus) {
         modalStatus.textContent = thisActive
-          ? "🔊 Đang phát giọng đọc AI..."
+          ? `🔊 Đang đọc Phần ${currentChapterIdx + 1}/4 (tự lật trang)`
           : thisPaused
-          ? "⏸ Đã tạm dừng"
-          : "Sẵn sàng đọc to tóm tắt & cảm nhận";
+          ? `⏸ Đã tạm dừng ở Phần ${currentChapterIdx + 1}/4`
+          : "Tự động đọc liền mạch & lật trang 3D";
       }
       if (modalSpeedBtn) {
         modalSpeedBtn.textContent = `Tốc độ ${playbackRate}x`;
       }
+      document.querySelectorAll(".chapter-btn").forEach((cbtn) => {
+        const ci = Number(cbtn.getAttribute("data-chapter-idx"));
+        cbtn.classList.toggle("active", Boolean(audioBook && audioBook.id === currentModalBookId && ci === currentChapterIdx));
+      });
     }
   }
 
   function stopAudio() {
+    speechSessionId++;
     if (synth) {
       try {
         synth.cancel();
@@ -167,17 +196,73 @@
     audioBook = null;
     isPlaying = false;
     isPaused = false;
+    currentChapterIdx = 0;
     updateAudioUI();
   }
 
-  function playBookAudio(book) {
+  function speakChapter(book, chapterIdx, mySession) {
+    if (mySession !== speechSessionId) return;
+    const chapters = buildChapters(book);
+    if (chapterIdx >= chapters.length) {
+      if (autoNextBook && books.length > 1) {
+        const idx = books.findIndex((b) => b.id === book.id);
+        const nextBook = books[(idx + 1) % books.length];
+        showToast(`🔁 Tự chuyển sang: ${nextBook.title}`);
+        if (currentModalBookId === book.id) {
+          openModal(nextBook.id, true);
+        }
+        playBookAudio(nextBook, 0);
+      } else {
+        isPlaying = false;
+        isPaused = false;
+        updateAudioUI();
+      }
+      return;
+    }
+
+    currentChapterIdx = chapterIdx;
+    // Tu dong lat trang sach 3D theo dung chuong dang doc
+    if (currentModalBookId === book.id) {
+      const flipBook = document.getElementById("flipBook");
+      if (flipBook && !flipBook.classList.contains("is-open")) {
+        flipBook.classList.add("is-open");
+      }
+      if (currentFlipPage !== chapterIdx) {
+        const dir = chapterIdx > currentFlipPage ? "next" : "prev";
+        currentFlipPage = chapterIdx;
+        renderFlipPageContent(book, dir);
+      }
+    }
+
+    const utter = new SpeechSynthesisUtterance(chapters[chapterIdx].text);
+    utter.lang = "vi-VN";
+    utter.rate = playbackRate;
+    const viVoice = pickVietnameseVoice();
+    if (viVoice) utter.voice = viVoice;
+
+    utter.onend = () => {
+      if (mySession !== speechSessionId) return;
+      speakChapter(book, chapterIdx + 1, mySession);
+    };
+    utter.onerror = () => {
+      if (mySession !== speechSessionId) return;
+      isPlaying = false;
+      isPaused = false;
+      updateAudioUI();
+    };
+
+    currentUtterance = utter;
+    synth.speak(utter);
+    updateAudioUI();
+  }
+
+  function playBookAudio(book, startChapter = null) {
     if (!synth) {
       showToast("Trình duyệt chưa hỗ trợ giọng đọc tự động.");
       return;
     }
 
-    // Neu dang phat dung cuon nay -> tam dung / tiep tuc
-    if (audioBook && audioBook.id === book.id && isPlaying) {
+    if (startChapter === null && audioBook && audioBook.id === book.id && isPlaying) {
       if (isPaused) {
         synth.resume();
         isPaused = false;
@@ -189,6 +274,8 @@
       return;
     }
 
+    speechSessionId++;
+    const mySession = speechSessionId;
     try {
       synth.cancel();
     } catch (e) {}
@@ -196,30 +283,9 @@
     audioBook = book;
     isPlaying = true;
     isPaused = false;
-
-    const utter = new SpeechSynthesisUtterance(buildSpeechText(book));
-    utter.lang = "vi-VN";
-    utter.rate = playbackRate;
-    const viVoice = pickVietnameseVoice();
-    if (viVoice) utter.voice = viVoice;
-
-    utter.onend = () => {
-      if (audioBook && audioBook.id === book.id) {
-        isPlaying = false;
-        isPaused = false;
-        updateAudioUI();
-      }
-    };
-    utter.onerror = () => {
-      isPlaying = false;
-      isPaused = false;
-      updateAudioUI();
-    };
-
-    currentUtterance = utter;
-    synth.speak(utter);
-    updateAudioUI();
-    showToast(`🎧 Đang phát sách nói: ${book.title}`);
+    const chap = startChapter !== null ? startChapter : 0;
+    speakChapter(book, chap, mySession);
+    showToast(`🎧 Đang phát Phần ${chap + 1}/4: ${book.title}`);
   }
 
   function cycleSpeed() {
@@ -227,9 +293,8 @@
     playbackRate = speeds[(idx + 1) % speeds.length];
     if (audioBook && isPlaying) {
       const targetBook = audioBook;
-      isPlaying = false;
-      isPaused = false;
-      playBookAudio(targetBook);
+      const chap = currentChapterIdx;
+      playBookAudio(targetBook, chap);
     } else {
       updateAudioUI();
     }
@@ -243,6 +308,14 @@
     if (audioBook) playBookAudio(audioBook);
   });
   dockSpeed.addEventListener("click", cycleSpeed);
+  if (dockAutoNext) {
+    dockAutoNext.classList.toggle("is-active", autoNextBook);
+    dockAutoNext.addEventListener("click", () => {
+      autoNextBook = !autoNextBook;
+      dockAutoNext.classList.toggle("is-active", autoNextBook);
+      showToast(autoNextBook ? "🔁 Đã bật tự chuyển cuốn tiếp theo" : "⏹ Đã tắt tự chuyển cuốn tiếp theo");
+    });
+  }
   dockOpenBook.addEventListener("click", () => {
     if (audioBook) openModal(audioBook.id);
   });
@@ -486,6 +559,20 @@
     const modalCardEl = bookModal.querySelector(".modal-card");
     if (modalCardEl) modalCardEl.classList.remove("is-zoomed");
 
+    const chapters = buildChapters(b);
+    const chaptersHtml = chapters
+      .map((ch, i) => `<button type="button" class="chapter-btn" data-chapter-idx="${i}">▶ ${escapeHtml(ch.label)}</button>`)
+      .join("");
+    const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(
+      `${b.title} ${(b.authors || []).join(" ")} sách nói full`
+    )}`;
+    const mp3Html = b.audioUrl
+      ? `<audio class="audio-mp3-player" controls preload="none" src="${escapeHtml(b.audioUrl)}"></audio>`
+      : "";
+    const ytEmbedHtml = b.youtubeEmbed
+      ? `<div class="audio-embed-wrap"><iframe src="${escapeHtml(b.youtubeEmbed)}" allowfullscreen loading="lazy"></iframe></div>`
+      : "";
+
     modalBody.innerHTML = `
       <div class="modal-layout">
         <div class="flip-stage">
@@ -530,13 +617,19 @@
 
           <div class="audiobook-box">
             <div class="audiobook-head">
-              <strong>🎧 SÁCH NÓI TRỰC TUYẾN</strong>
-              <span class="audiobook-status" id="modalAudioStatus">Sẵn sàng đọc to tóm tắt &amp; cảm nhận</span>
+              <strong>🎧 SÁCH NÓI TRỌN BỘ</strong>
+              <span class="audiobook-status" id="modalAudioStatus">Tự động đọc liền mạch &amp; lật trang 3D</span>
             </div>
             <div class="audiobook-controls">
-              <button type="button" class="btn-gold" id="modalAudioPlay">🎧 Nghe Sách Nói</button>
+              <button type="button" class="btn-gold" id="modalAudioPlay">▶ Nghe trọn 4 phần</button>
               <button type="button" class="audio-speed-btn" id="modalAudioSpeed">Tốc độ ${playbackRate}x</button>
               <button type="button" class="audio-speed-btn" id="modalAudioStop">⏹ Dừng</button>
+            </div>
+            <div class="audio-chapters">${chaptersHtml}</div>
+            ${mp3Html}
+            ${ytEmbedHtml}
+            <div class="audio-external-row">
+              <a class="btn-youtube-search" href="${ytSearchUrl}" target="_blank" rel="noopener noreferrer">▶ Tìm sách nói full trên YouTube</a>
             </div>
           </div>
 
@@ -641,6 +734,12 @@
     document.getElementById("modalAudioPlay").addEventListener("click", () => playBookAudio(b));
     document.getElementById("modalAudioSpeed").addEventListener("click", cycleSpeed);
     document.getElementById("modalAudioStop").addEventListener("click", stopAudio);
+    document.querySelectorAll(".chapter-btn").forEach((cbtn) => {
+      cbtn.addEventListener("click", () => {
+        const ci = Number(cbtn.getAttribute("data-chapter-idx"));
+        playBookAudio(b, ci);
+      });
+    });
 
     document.getElementById("copyBookLink").addEventListener("click", () => {
       const url = `${window.location.origin}${window.location.pathname}#sach-${b.id}`;

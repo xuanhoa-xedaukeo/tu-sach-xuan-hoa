@@ -1187,6 +1187,104 @@ body.audio-active { padding-bottom: 92px; }
   cursor: pointer;
 }
 
+.audio-speed-btn.is-active {
+  background: linear-gradient(135deg, #f3d27a, #c9972c);
+  color: #0b1628;
+  border-color: #f3d27a;
+}
+
+.audio-chapters {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.chapter-btn {
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(243, 210, 122, 0.24);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.88);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chapter-btn:hover {
+  border-color: #f3d27a;
+  background: rgba(212, 175, 55, 0.18);
+}
+
+.chapter-btn.active {
+  background: rgba(243, 210, 122, 0.24);
+  border-color: #f3d27a;
+  color: #fae39c;
+}
+
+.audio-external-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(243, 210, 122, 0.2);
+}
+
+.btn-youtube-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 99, 99, 0.5);
+  background: rgba(220, 38, 38, 0.18);
+  color: #ffd5d5;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: all 0.16s ease;
+}
+
+.btn-youtube-search:hover {
+  background: rgba(220, 38, 38, 0.34);
+  border-color: #fca5a5;
+}
+
+.audio-mp3-player {
+  width: 100%;
+  margin-top: 10px;
+  height: 36px;
+  border-radius: 8px;
+}
+
+.audio-embed-wrap {
+  margin-top: 10px;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(243, 210, 122, 0.35);
+}
+
+.audio-embed-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.dock-btn-sm.is-active {
+  background: linear-gradient(135deg, #f3d27a, #c9972c);
+  color: #0b1628;
+  border-color: #f3d27a;
+}
+
 .detail-meta {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
