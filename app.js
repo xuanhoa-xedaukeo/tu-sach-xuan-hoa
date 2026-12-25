@@ -16,6 +16,80 @@
   let currentChapterIdx = 0;
   let autoNextBook = true;
   let speechSessionId = 0;
+  let activePath = "";
+
+  // Luu yeu thich & da doc tren trinh duyet nguoi xem
+  const FAV_KEY = "tu-sach-favs-v1";
+  const READ_KEY = "tu-sach-read-v1";
+  const favSet = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]"));
+  const readSet = new Set(JSON.parse(localStorage.getItem(READ_KEY) || "[]"));
+
+  function saveUserState() {
+    localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(favSet)));
+    localStorage.setItem(READ_KEY, JSON.stringify(Array.from(readSet)));
+    updateProgressUI();
+  }
+
+  function updateProgressUI() {
+    const progressText = document.getElementById("progressText");
+    const favCountText = document.getElementById("favCountText");
+    const progressFill = document.getElementById("progressFill");
+    const pct = books.length ? Math.round((readSet.size / books.length) * 100) : 0;
+    if (progressText) {
+      progressText.innerHTML = `Tiến độ đọc của bạn: <strong>${readSet.size} / ${books.length}</strong> cuốn (${pct}%)`;
+    }
+    if (favCountText) {
+      favCountText.innerHTML = `❤️ <strong>${favSet.size}</strong> yêu thích`;
+    }
+    if (progressFill) {
+      progressFill.style.width = `${pct}%`;
+    }
+  }
+
+  const PATH_IDS = {
+    business: [1, 2, 4, 5, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 107],
+    spiritual: [106, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130],
+    beginner: [1, 2, 3, 4, 5, 29, 36, 38, 39, 40, 107],
+  };
+
+  function renderSpotlight(specificBook) {
+    const spotEl = document.getElementById("spotlightCard");
+    if (!spotEl || !books.length) return;
+    let b = specificBook;
+    if (!b) {
+      const todayIdx = Math.floor(Date.now() / 86400000) % books.length;
+      b = books[todayIdx];
+    }
+    const plain = stripHtml(b.description);
+    const excerpt = plain.length > 210 ? plain.slice(0, 210).trim() + "…" : plain;
+    spotEl.innerHTML = `
+      <div class="spotlight-cover" id="spotCover" title="Bấm để lật mở 3D">
+        <img src="${escapeHtml(b.cover)}" alt="Bìa sách ${escapeHtml(b.title)}" />
+      </div>
+      <div class="spotlight-info">
+        <span class="spotlight-badge">✦ CUỐN SÁCH CỦA NGÀY</span>
+        <h2>${escapeHtml(b.title)}</h2>
+        <p class="spotlight-author">${escapeHtml((b.authors || []).join(", "))} • <span class="stars">${renderStars(b.rating)}</span> ${b.rating}/5</p>
+        <p class="spotlight-excerpt">${escapeHtml(excerpt)}</p>
+        <div class="spotlight-actions">
+          <button type="button" class="btn-gold" id="spotOpenBtn">📖 Lật mở sách 3D</button>
+          <button type="button" class="btn-navy" id="spotAudioBtn">🎧 Nghe Sách Nói</button>
+          <button type="button" class="btn-outline" id="spotRandomBtn" style="color:#fae39c;border-color:rgba(243,210,122,0.4);background:rgba(255,255,255,0.08);">🎲 Hôm nay đọc gì?</button>
+        </div>
+      </div>
+    `;
+    document.getElementById("spotCover").addEventListener("click", () => openModal(b.id));
+    document.getElementById("spotOpenBtn").addEventListener("click", () => openModal(b.id));
+    document.getElementById("spotAudioBtn").addEventListener("click", () => {
+      openModal(b.id, true);
+      playBookAudio(b, 0);
+    });
+    document.getElementById("spotRandomBtn").addEventListener("click", () => {
+      const rnd = books[Math.floor(Math.random() * books.length)];
+      renderSpotlight(rnd);
+      showToast(`🎲 Gợi ý hôm nay: ${rnd.title}`);
+    });
+  }
 
   const speeds = [0.85, 1.0, 1.25, 1.5];
 
@@ -354,16 +428,25 @@
     if (statCategories) statCategories.textContent = String(tags.length);
 
     tagBar.innerHTML = "";
-    const allBtn = document.createElement("button");
-    allBtn.type = "button";
-    allBtn.className = "tag-pill" + (activeTag === "ALL" ? " active" : "");
-    allBtn.textContent = `Tất cả (${books.length})`;
-    allBtn.addEventListener("click", () => {
-      activeTag = "ALL";
-      buildTags();
-      render();
+    const specials = [
+      { key: "ALL", label: `Tất cả (${books.length})` },
+      { key: "__FAV__", label: `❤️ Yêu thích (${favSet.size})` },
+      { key: "__READ__", label: `✅ Đã đọc (${readSet.size})` },
+    ];
+    specials.forEach((sp) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tag-pill" + (activeTag === sp.key ? " active" : "");
+      btn.textContent = sp.label;
+      btn.addEventListener("click", () => {
+        activeTag = sp.key;
+        activePath = "";
+        document.querySelectorAll(".path-card").forEach((c) => c.classList.remove("active"));
+        buildTags();
+        render();
+      });
+      tagBar.appendChild(btn);
     });
-    tagBar.appendChild(allBtn);
 
     tags.forEach((t) => {
       const btn = document.createElement("button");
@@ -372,6 +455,8 @@
       btn.textContent = `${t} (${tagCounts.get(t)})`;
       btn.addEventListener("click", () => {
         activeTag = activeTag === t ? "ALL" : t;
+        activePath = "";
+        document.querySelectorAll(".path-card").forEach((c) => c.classList.remove("active"));
         buildTags();
         render();
       });
@@ -382,7 +467,21 @@
   function getFilteredBooks() {
     const q = normalize(searchQuery.trim());
     let list = books.filter((b) => {
-      if (activeTag !== "ALL" && !(b.tags || []).includes(activeTag)) return false;
+      if (activePath === "business") {
+        const isBiz = (b.tags || []).some((t) => ["Kinh doanh", "Tài chính cá nhân", "Lãnh đạo", "Chiến lược"].includes(t)) || PATH_IDS.business.includes(b.id);
+        if (!isBiz) return false;
+      } else if (activePath === "spiritual") {
+        const isSpi = (b.tags || []).some((t) => ["Tâm linh & Tỉnh thức", "Triết học", "Sống khoẻ"].includes(t)) || PATH_IDS.spiritual.includes(b.id);
+        if (!isSpi) return false;
+      } else if (activePath === "beginner") {
+        if (!PATH_IDS.beginner.includes(b.id)) return false;
+      } else if (activeTag === "__FAV__") {
+        if (!favSet.has(b.id)) return false;
+      } else if (activeTag === "__READ__") {
+        if (!readSet.has(b.id)) return false;
+      } else if (activeTag !== "ALL" && !(b.tags || []).includes(activeTag)) {
+        return false;
+      }
       if (!q) return true;
       const haystack = normalize(
         [b.title, (b.authors || []).join(" "), b.publisher, (b.tags || []).join(" "), stripHtml(b.description)].join(" ")
@@ -423,8 +522,14 @@
           .join("");
         const delay = Math.min(i * 18, 280);
         const isThisPlaying = audioBook && audioBook.id === b.id && isPlaying && !isPaused;
+        const isFav = favSet.has(b.id);
+        const isRead = readSet.has(b.id);
         return `
           <article class="book-card" style="animation-delay:${delay}ms">
+            <div class="card-quick-badges">
+              <button type="button" class="badge-toggle-btn${isFav ? " is-fav" : ""}" data-fav-id="${b.id}" title="Lưu yêu thích">${isFav ? "♥" : "♡"}</button>
+              <button type="button" class="badge-toggle-btn${isRead ? " is-read" : ""}" data-read-id="${b.id}" title="Đánh dấu đã đọc">${isRead ? "✓" : "○"}</button>
+            </div>
             <button type="button" class="card-cover-btn" data-id="${b.id}" aria-label="Lật mở sách ${escapeHtml(b.title)}">
               <div class="cover-3d-wrap">
                 <img src="${escapeHtml(b.cover)}" alt="Bìa sách ${escapeHtml(b.title)}" loading="lazy" />
@@ -461,6 +566,40 @@
         const id = Number(btn.getAttribute("data-audio-id"));
         const book = books.find((x) => x.id === id);
         if (book) playBookAudio(book);
+      });
+    });
+
+    bookGrid.querySelectorAll("[data-fav-id]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const id = Number(btn.getAttribute("data-fav-id"));
+        if (favSet.has(id)) {
+          favSet.delete(id);
+          showToast("Đã bỏ khỏi Yêu thích");
+        } else {
+          favSet.add(id);
+          showToast("❤️ Đã lưu vào Yêu thích");
+        }
+        saveUserState();
+        buildTags();
+        render();
+      });
+    });
+
+    bookGrid.querySelectorAll("[data-read-id]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const id = Number(btn.getAttribute("data-read-id"));
+        if (readSet.has(id)) {
+          readSet.delete(id);
+          showToast("Đã bỏ đánh dấu Đã đọc");
+        } else {
+          readSet.add(id);
+          showToast("✅ Đã đánh dấu hoàn thành cuốn sách!");
+        }
+        saveUserState();
+        buildTags();
+        render();
       });
     });
   }
@@ -811,7 +950,25 @@
 
   initTheme();
   buildTags();
+  updateProgressUI();
+  renderSpotlight();
   render();
+
+  // Su kien chon Lo trinh doc
+  document.querySelectorAll(".path-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      const p = card.getAttribute("data-path");
+      activePath = activePath === p ? "" : p;
+      activeTag = "ALL";
+      document.querySelectorAll(".path-card").forEach((c) => c.classList.toggle("active", c.getAttribute("data-path") === activePath));
+      buildTags();
+      render();
+      if (activePath) {
+        const meta = document.querySelector(".catalog-meta");
+        if (meta) meta.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
 
   const match = window.location.hash.match(/^#sach-(\d+)$/);
   if (match) {

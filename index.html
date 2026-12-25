@@ -5,14 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tủ Sách &amp; Giới Thiệu Sách — XUÂN HOÀ XE ĐẦU KÉO</title>
   <meta name="description" content="Thư viện 151 cuốn sách hay nhất mọi thời đại với hiệu ứng lật trang 3D và Sách Nói tiếng Việt — XUÂN HOÀ XE ĐẦU KÉO." />
+  <meta name="theme-color" content="#0b1628" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Tủ Sách Xuân Hoà" />
   <meta property="og:title" content="Tủ Sách &amp; Giới Thiệu Sách — XUÂN HOÀ XE ĐẦU KÉO" />
   <meta property="og:description" content="Khám phá 151 cuốn sách hay nhất mọi thời đại, lật trang 3D sống động và nghe Sách Nói ngay trên trình duyệt." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://xuanhoa-xedaukeo.github.io/tu-sach-xuan-hoa/og-share.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1628'/%3E%3Cpath d='M16 18h14a6 6 0 0 1 6 6v24a4 4 0 0 0-4-4H16z' fill='%23D4AF37'/%3E%3Cpath d='M48 18H34a6 6 0 0 0-6 6v24a4 4 0 0 1 4-4h16z' fill='%23F7E7B4'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css?v=600" />
+  <link rel="stylesheet" href="style.css?v=700" />
 </head>
 <body>
   <header class="site-header">
@@ -51,6 +58,10 @@
     <section class="hero">
       <div class="hero-glow hero-glow-left" aria-hidden="true"></div>
       <div class="hero-glow hero-glow-right" aria-hidden="true"></div>
+      <div class="gold-dust" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
       <div class="container hero-inner">
         <div class="hero-badge">✦ THƯ VIỆN TINH HOA • ĐỌC &amp; NGHE SÁCH NÓI ✦</div>
         <h1>Những Cuốn Sách Đáng Đọc<br /><span>Mọi Thời Đại</span></h1>
@@ -100,6 +111,51 @@
     </section>
 
     <section class="container catalog-section">
+      <!-- Cuốn Sách Của Ngày (Spotlight) -->
+      <div class="spotlight-card" id="spotlightCard"></div>
+
+      <!-- Lộ trình đọc chọn lọc -->
+      <div class="paths-section">
+        <div class="paths-head">
+          <h2>🧭 Lộ trình đọc chọn lọc</h2>
+          <span>Chọn nhanh theo mục tiêu của bạn</span>
+        </div>
+        <div class="paths-grid" id="pathsGrid">
+          <button type="button" class="path-card" data-path="business">
+            <span class="path-icon">🚗</span>
+            <div>
+              <strong>Kinh doanh &amp; Tài chính</strong>
+              <small>Dành cho người làm nghề, quản lý &amp; kinh doanh</small>
+            </div>
+          </button>
+          <button type="button" class="path-card" data-path="spiritual">
+            <span class="path-icon">🌿</span>
+            <div>
+              <strong>Sống bình an &amp; Tỉnh thức</strong>
+              <small>Nuôi dưỡng nội tâm, buông bỏ lo âu</small>
+            </div>
+          </button>
+          <button type="button" class="path-card" data-path="beginner">
+            <span class="path-icon">🚀</span>
+            <div>
+              <strong>Mới bắt đầu đọc sách</strong>
+              <small>Những cuốn dễ đọc, thực tế &amp; truyền cảm hứng</small>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Thanh tiến độ đọc cá nhân -->
+      <div class="progress-bar-card" id="progressCard">
+        <div class="progress-info">
+          <span id="progressText">Tiến độ đọc của bạn: <strong>0 / 151</strong> cuốn</span>
+          <span id="favCountText">❤️ <strong>0</strong> yêu thích</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+      </div>
+
       <div class="catalog-meta">
         <span id="resultCount">Đang tải danh sách sách...</span>
         <span class="meta-hint">Bấm vào bìa sách để <strong>lật trang 3D</strong> • Bấm <strong>🎧 Nghe</strong> để phát Sách Nói</span>
@@ -157,7 +213,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="data.js?v=600"></script>
-  <script src="app.js?v=600"></script>
+  <script src="data.js?v=700"></script>
+  <script src="app.js?v=700"></script>
 </body>
 </html>
