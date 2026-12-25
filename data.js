@@ -1322,6 +1322,7 @@ window.BOOKS_DATA = [
     "rating": 4.5,
     "tags": [
       "Kinh doanh",
+      "Phát triển bản thân",
       "Tài chính cá nhân"
     ],
     "language": "Tiếng Việt",
@@ -1342,6 +1343,7 @@ window.BOOKS_DATA = [
     "tags": [
       "Giao tiếp",
       "Kinh doanh",
+      "Phát triển bản thân",
       "Tâm lý học"
     ],
     "language": "Tiếng Việt",
@@ -2624,5 +2626,257 @@ window.BOOKS_DATA = [
     "language": "Tiếng Việt",
     "cover": "covers/book-137.jpg",
     "description": "<p><strong>Huyền Bí Thế Giới Tâm Linh</strong> — <em>Nguyên Phong</em>.</p><p>Những góc nhìn đa chiều về năng lượng, trực giác và thế giới vô hình.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Cuốn sách chạm sâu vào nội tâm — đọc chậm để ngẫm và sống tỉnh thức hơn trên từng cung đường.”</p>"
+  },
+  {
+    "id": 138,
+    "title": "Tư Duy Như Một Kẻ Lập Dị (Freakonomics)",
+    "sort": "Tư Duy Như Một Kẻ Lập Dị (Freakonomics)",
+    "authors": [
+      "Steven D. Levitt & Stephen J. Dubner"
+    ],
+    "publisher": "NXB Tổng Hợp TP.HCM",
+    "pubdate": "2023-01-01",
+    "isbn": "",
+    "rating": 5.0,
+    "tags": [
+      "Phát triển bản thân"
+    ],
+    "language": "Tiếng Việt",
+    "cover": "covers/book-138.jpg",
+    "description": "<p><strong>Tư Duy Như Một Kẻ Lập Dị (Freakonomics)</strong> — <em>Steven D. Levitt & Stephen J. Dubner</em>.</p><p>Khám phá mặt ẩn giấu của mọi vấn đề thông qua tư duy phản biện và kinh tế học hành vi.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Kỷ luật, tập trung và giữ mối quan hệ chân thành là hành trang quý giá nhất trên mọi chặng đường.”</p>"
+  },
+  {
+    "id": 139,
+    "title": "Điểm Bùng Phát (The Tipping Point)",
+    "sort": "Điểm Bùng Phát (The Tipping Point)",
+    "authors": [
+      "Malcolm Gladwell"
+    ],
+    "publisher": "NXB Tổng Hợp TP.HCM",
+    "pubdate": "2023-01-01",
+    "isbn": "",
+    "rating": 5.0,
+    "tags": [
+      "Phát triển bản thân"
+    ],
+    "language": "Tiếng Việt",
+    "cover": "covers/book-139.jpg",
+    "description": "<p><strong>Điểm Bùng Phát (The Tipping Point)</strong> — <em>Malcolm Gladwell</em>.</p><p>Cách những ý tưởng, hành vi và thông điệp nhỏ tạo ra làn sóng thay đổi khổng lồ.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Kỷ luật, tập trung và giữ mối quan hệ chân thành là hành trang quý giá nhất trên mọi chặng đường.”</p>"
+  },
+  {
+    "id": 140,
+    "title": "Những Kẻ Xuất Chúng (Outliers)",
+    "sort": "Những Kẻ Xuất Chúng (Outliers)",
+    "authors": [
+      "Malcolm Gladwell"
+    ],
+    "publisher": "NXB Tổng Hợp TP.HCM",
+    "pubdate": "2023-01-01",
+    "isbn": "",
+    "rating": 5.0,
+    "tags": [
+      "Phát triển bản thân"
+    ],
+    "language": "Tiếng Việt",
+    "cover": "covers/book-140.jpg",
+    "description": "<p><strong>Những Kẻ Xuất Chúng (Outliers)</strong> — <em>Malcolm Gladwell</em>.</p><p>Giải mã quy tắc 10.000 giờ và những yếu tố tạo nên thành công phi thường.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Kỷ luật, tập trung và giữ mối quan hệ chân thành là hành trang quý giá nhất trên mọi chặng đường.”</p>"
+  },
+  {
+    "id": 141,
+    "title": "Bắt Đầu Với Câu Hỏi Tại Sao (Start With Why)",
+    "sort": "Bắt Đầu Với Câu Hỏi Tại Sao (Start With Why)",
+    "authors": [
+      "Simon Sinek"
+    ],
+    "publisher": "NXB Tổng Hợp TP.HCM",
+    "pubdate": "2023-01-01",
+    "isbn": "",
+    "rating": 5.0,
+    "tags": [
+      "Phát triển bản thân"
+    ],
+    "language": "Tiếng Việt",
+    "cover": "covers/book-141.jpg",
+    "description": "<p><strong>Bắt Đầu Với Câu Hỏi Tại Sao (Start With Why)</strong> — <em>Simon Sinek</em>.</p><p>Nghệ thuật truyền cảm hứng và lãnh đạo từ lý tưởng cốt lõi bên trong.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Kỷ luật, tập trung và giữ mối quan hệ chân thành là hành trang quý giá nhất trên mọi chặng đường.”</p>"
+  },
+  {
+    "id": 142,
+    "title": "Càng Kỷ Luật, Càng Tự Do",
+    "sort": "Càng Kỷ Luật, Càng Tự Do",
+    "authors": [
+      "Ca Tây"
+    ],
+    "publisher": "NXB Tổng Hợp TP.HCM",
+    "pubdate": "2023-01-01",
+    "isbn": "",
+    "rating": 5.0,
+    "tags": [
+      "Phát triển bản thân"
+    ],
+    "language": "Tiếng Việt",
+    "cover": "covers/book-142.jpg",
+    "description": "<p><strong>Càng Kỷ Luật, Càng Tự Do</strong> — <em>Ca Tây</em>.</p><p>Làm chủ bản thân qua kỷ luật tự giác để chạm tới sự tự do thực sự trong cuộc sống.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Kỷ luật, tập trung và giữ mối quan hệ chân thành là hành trang quý giá nhất trên mọi chặng đường.”</p>"
+  },
+  {
+    "id": 143,
+    "title": "Đời Thay Đổi Khi Chúng Ta Thay Đổi",
+    "sort": "Đời Thay Đổi Khi Chúng Ta Thay Đổi",
+    "authors": [
+      "Andrew Matthews"
+    ],
+    "publisher": "NXB Tổng Hợp TP.HCM",
+    "pubdate": "2023-01-01",
+    "isbn": "",
+    "rating": 5.0,
+    "tags": [
+      "Phát triển bản thân"
+    ],
+    "language": "Tiếng Việt",
+    "cover": "covers/book-143.jpg",
+    "description": "<p><strong>Đời Thay Đổi Khi Chúng Ta Thay Đổi</strong> — <em>Andrew Matthews</em>.</p><p>Góc nhìn hài hước, nhẹ nhàng về cách đón nhận nghịch cảnh và làm chủ thái độ sống.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Kỷ luật, tập trung và giữ mối quan hệ chân thành là hành trang quý giá nhất trên mọi chặng đường.”</p>"
+  },
+  {
+    "id": 144,
+    "title": "Trí Tuệ Xúc Cảm (Emotional Intelligence)",
+    "sort": "Trí Tuệ Xúc Cảm (Emotional Intelligence)",
+    "authors": [
+      "Daniel Goleman"
+    ],
+    "publisher": "NXB Tổng Hợp TP.HCM",
+    "pubdate": "2023-01-01",
+    "isbn": "",
+    "rating": 5.0,
+    "tags": [
+      "Phát triển bản thân"
+    ],
+    "language": "Tiếng Việt",
+    "cover": "covers/book-144.jpg",
+    "description": "<p><strong>Trí Tuệ Xúc Cảm (Emotional Intelligence)</strong> — <em>Daniel Goleman</em>.</p><p>Tại sao chỉ số EQ lại quyết định thành công và hạnh phúc hơn cả chỉ số thông minh IQ.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Kỷ luật, tập trung và giữ mối quan hệ chân thành là hành trang quý giá nhất trên mọi chặng đường.”</p>"
+  },
+  {
+    "id": 145,
+    "title": "Khéo Ăn Nói Sẽ Có Được Thiên Hạ",
+    "sort": "Khéo Ăn Nói Sẽ Có Được Thiên Hạ",
+    "authors": [
+      "Trác Nhã"
+    ],
+    "publisher": "NXB Tổng Hợp TP.HCM",
+    "pubdate": "2023-01-01",
+    "isbn": "",
+    "rating": 5.0,
+    "tags": [
+      "Phát triển bản thân"
+    ],
+    "language": "Tiếng Việt",
+    "cover": "covers/book-145.jpg",
+    "description": "<p><strong>Khéo Ăn Nói Sẽ Có Được Thiên Hạ</strong> — <em>Trác Nhã</em>.</p><p>Nghệ thuật ứng xử tinh tế giúp mở rộng mối quan hệ và hóa giải mọi tình huống giao tiếp.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Kỷ luật, tập trung và giữ mối quan hệ chân thành là hành trang quý giá nhất trên mọi chặng đường.”</p>"
+  },
+  {
+    "id": 146,
+    "title": "Thói Quen Thành Công Của Những Triệu Phú Tự Thân",
+    "sort": "Thói Quen Thành Công Của Những Triệu Phú Tự Thân",
+    "authors": [
+      "Thomas C. Corley"
+    ],
+    "publisher": "NXB Tổng Hợp TP.HCM",
+    "pubdate": "2023-01-01",
+    "isbn": "",
+    "rating": 5.0,
+    "tags": [
+      "Phát triển bản thân"
+    ],
+    "language": "Tiếng Việt",
+    "cover": "covers/book-146.jpg",
+    "description": "<p><strong>Thói Quen Thành Công Của Những Triệu Phú Tự Thân</strong> — <em>Thomas C. Corley</em>.</p><p>Đúc kết từ nghiên cứu 5 năm về thói quen hàng ngày của người giàu và người nghèo.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Kỷ luật, tập trung và giữ mối quan hệ chân thành là hành trang quý giá nhất trên mọi chặng đường.”</p>"
+  },
+  {
+    "id": 147,
+    "title": "Con Đường Chẳng Mấy Ai Đi",
+    "sort": "Con Đường Chẳng Mấy Ai Đi",
+    "authors": [
+      "M. Scott Peck"
+    ],
+    "publisher": "NXB Tổng Hợp TP.HCM",
+    "pubdate": "2023-01-01",
+    "isbn": "",
+    "rating": 5.0,
+    "tags": [
+      "Phát triển bản thân"
+    ],
+    "language": "Tiếng Việt",
+    "cover": "covers/book-147.jpg",
+    "description": "<p><strong>Con Đường Chẳng Mấy Ai Đi</strong> — <em>M. Scott Peck</em>.</p><p>Sự kết hợp sâu sắc giữa tâm lý học và trưởng thành tinh thần qua việc đối diện khó khăn.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Kỷ luật, tập trung và giữ mối quan hệ chân thành là hành trang quý giá nhất trên mọi chặng đường.”</p>"
+  },
+  {
+    "id": 148,
+    "title": "Bản Thiết Kế Trí Tuệ (Mind Maps)",
+    "sort": "Bản Thiết Kế Trí Tuệ (Mind Maps)",
+    "authors": [
+      "Tony Buzan"
+    ],
+    "publisher": "NXB Tổng Hợp TP.HCM",
+    "pubdate": "2023-01-01",
+    "isbn": "",
+    "rating": 5.0,
+    "tags": [
+      "Phát triển bản thân"
+    ],
+    "language": "Tiếng Việt",
+    "cover": "covers/book-148.jpg",
+    "description": "<p><strong>Bản Thiết Kế Trí Tuệ (Mind Maps)</strong> — <em>Tony Buzan</em>.</p><p>Phương pháp sơ đồ tư duy giúp khai phóng tối đa năng lực ghi nhớ và sáng tạo của não bộ.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Kỷ luật, tập trung và giữ mối quan hệ chân thành là hành trang quý giá nhất trên mọi chặng đường.”</p>"
+  },
+  {
+    "id": 149,
+    "title": "Nghệ Thuật Đàm Phán (Never Split the Difference)",
+    "sort": "Nghệ Thuật Đàm Phán (Never Split the Difference)",
+    "authors": [
+      "Chris Voss"
+    ],
+    "publisher": "NXB Tổng Hợp TP.HCM",
+    "pubdate": "2023-01-01",
+    "isbn": "",
+    "rating": 5.0,
+    "tags": [
+      "Phát triển bản thân"
+    ],
+    "language": "Tiếng Việt",
+    "cover": "covers/book-149.jpg",
+    "description": "<p><strong>Nghệ Thuật Đàm Phán (Never Split the Difference)</strong> — <em>Chris Voss</em>.</p><p>Kỹ thuật thương lượng đỉnh cao từ cựu chuyên gia đàm phán con tin hàng đầu của FBI.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Kỷ luật, tập trung và giữ mối quan hệ chân thành là hành trang quý giá nhất trên mọi chặng đường.”</p>"
+  },
+  {
+    "id": 150,
+    "title": "Điều Ý Nghĩa Nhất Trong Từng Khoảnh Khắc Cuộc Đời",
+    "sort": "Điều Ý Nghĩa Nhất Trong Từng Khoảnh Khắc Cuộc Đời",
+    "authors": [
+      "Greg McKeown"
+    ],
+    "publisher": "NXB Tổng Hợp TP.HCM",
+    "pubdate": "2023-01-01",
+    "isbn": "",
+    "rating": 5.0,
+    "tags": [
+      "Phát triển bản thân"
+    ],
+    "language": "Tiếng Việt",
+    "cover": "covers/book-150.jpg",
+    "description": "<p><strong>Điều Ý Nghĩa Nhất Trong Từng Khoảnh Khắc Cuộc Đời</strong> — <em>Greg McKeown</em>.</p><p>Nghệ thuật sống tinh gọn (Essentialism): làm ít hơn nhưng đạt hiệu quả vượt trội hơn.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Kỷ luật, tập trung và giữ mối quan hệ chân thành là hành trang quý giá nhất trên mọi chặng đường.”</p>"
+  },
+  {
+    "id": 151,
+    "title": "Tự Đào Giếng Trước Khi Chết Khát",
+    "sort": "Tự Đào Giếng Trước Khi Chết Khát",
+    "authors": [
+      "Harvey Mackay"
+    ],
+    "publisher": "NXB Tổng Hợp TP.HCM",
+    "pubdate": "2023-01-01",
+    "isbn": "",
+    "rating": 5.0,
+    "tags": [
+      "Phát triển bản thân"
+    ],
+    "language": "Tiếng Việt",
+    "cover": "covers/book-151.jpg",
+    "description": "<p><strong>Tự Đào Giếng Trước Khi Chết Khát</strong> — <em>Harvey Mackay</em>.</p><p>Bí quyết xây dựng mạng lưới quan hệ chân thành và bền vững trước khi bạn thực sự cần đến.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Kỷ luật, tập trung và giữ mối quan hệ chân thành là hành trang quý giá nhất trên mọi chặng đường.”</p>"
   }
 ];
