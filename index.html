@@ -4,35 +4,59 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tủ Sách &amp; Giới Thiệu Sách — XUÂN HOÀ XE ĐẦU KÉO</title>
-  <meta name="description" content="Tuyển chọn 137 cuốn sách hay nhất mọi thời đại về phát triển bản thân, tâm linh &amp; tỉnh thức, kinh doanh, sống khoẻ và văn học kinh điển — XUÂN HOÀ XE ĐẦU KÉO." />
+  <meta name="description" content="Thư viện 137 cuốn sách hay nhất mọi thời đại với hiệu ứng lật trang 3D và Sách Nói tiếng Việt — XUÂN HOÀ XE ĐẦU KÉO." />
   <meta property="og:title" content="Tủ Sách &amp; Giới Thiệu Sách — XUÂN HOÀ XE ĐẦU KÉO" />
-  <meta property="og:description" content="Khám phá 137 cuốn sách hay nhất mọi thời đại kèm ghi chú cảm nhận từ XUÂN HOÀ XE ĐẦU KÉO." />
+  <meta property="og:description" content="Khám phá 137 cuốn sách hay nhất mọi thời đại, lật trang 3D sống động và nghe Sách Nói ngay trên trình duyệt." />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B365D'/%3E%3Cpath d='M16 18h14a6 6 0 0 1 6 6v24a4 4 0 0 0-4-4H16z' fill='%23F59E0B'/%3E%3Cpath d='M48 18H34a6 6 0 0 0-6 6v24a4 4 0 0 1 4-4h16z' fill='%23FDE68A'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css?v=137" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1628'/%3E%3Cpath d='M16 18h14a6 6 0 0 1 6 6v24a4 4 0 0 0-4-4H16z' fill='%23D4AF37'/%3E%3Cpath d='M48 18H34a6 6 0 0 0-6 6v24a4 4 0 0 1 4-4h16z' fill='%23F7E7B4'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css?v=200" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" id="brandHome">
-        <span class="brand-icon" aria-hidden="true">📚</span>
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
+            <path d="M5 8.5C5 7.7 5.7 7 6.5 7H14c2.2 0 4 1.8 4 4v18c-1.2-1-2.7-1.5-4.3-1.5H6.5C5.7 27.5 5 26.8 5 26V8.5Z" fill="url(#goldGrad)"/>
+            <path d="M31 8.5C31 7.7 30.3 7 29.5 7H22c-2.2 0-4 1.8-4 4v18c1.2-1 2.7-1.5 4.3-1.5h7.2c.8 0 1.5-.7 1.5-1.5V8.5Z" fill="#F9E9B7"/>
+            <defs>
+              <linearGradient id="goldGrad" x1="5" y1="7" x2="18" y2="29" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F6DE8D"/>
+                <stop offset="1" stop-color="#C49422"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
         <span class="brand-text">
           <strong>Tủ Sách &amp; Giới Thiệu Sách</strong>
           <small>XUÂN HOÀ XE ĐẦU KÉO</small>
         </span>
       </a>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối">
-        <span id="themeIcon">🌙</span>
-      </button>
+      <div class="header-actions">
+        <button type="button" class="btn-header-audio" id="randomAudioBtn" title="Nghe ngẫu nhiên một cuốn sách hay">
+          <span aria-hidden="true">🎧</span>
+          <span class="btn-label">Nghe ngẫu nhiên</span>
+        </button>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
+      <div class="hero-glow hero-glow-left" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-right" aria-hidden="true"></div>
       <div class="container hero-inner">
-        <h1>Những cuốn sách đáng đọc</h1>
+        <div class="hero-badge">✦ THƯ VIỆN TINH HOA • ĐỌC &amp; NGHE SÁCH NÓI ✦</div>
+        <h1>Những Cuốn Sách Đáng Đọc<br /><span>Mọi Thời Đại</span></h1>
+        <div class="ornament" aria-hidden="true"><span></span>◆<span></span></div>
         <p class="hero-sub">
-          Tuyển chọn <strong>137 cuốn sách hay nhất mọi thời đại</strong> về <strong>phát triển bản thân</strong>, <strong>tâm linh &amp; tỉnh thức</strong>, <strong>kinh doanh</strong>, <strong>sống khoẻ</strong> và <strong>văn học kinh điển</strong> — kèm ghi chú cảm nhận từ <strong>XUÂN HOÀ XE ĐẦU KÉO</strong>.
+          Tuyển chọn <strong>137 cuốn sách bất hủ</strong> về <strong>phát triển bản thân</strong>, <strong>tâm linh &amp; tỉnh thức</strong>, <strong>kinh doanh</strong>, <strong>sống khoẻ</strong> và <strong>văn học kinh điển</strong> — kèm <strong>Sách Nói</strong> &amp; <strong>hiệu ứng lật trang 3D</strong>.
         </p>
 
         <div class="toolbar">
@@ -54,10 +78,31 @@
       </div>
     </section>
 
+    <section class="stats-strip">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <strong id="statTotal">137</strong>
+          <span>Cuốn sách tuyển chọn</span>
+        </div>
+        <div class="stat-item">
+          <strong id="statCategories">20+</strong>
+          <span>Chủ đề &amp; thể loại</span>
+        </div>
+        <div class="stat-item">
+          <strong>🎧 Sách Nói</strong>
+          <span>Nghe trực tiếp miễn phí</span>
+        </div>
+        <div class="stat-item">
+          <strong>📖 Lật Trang 3D</strong>
+          <span>Hiệu ứng sách thật sống động</span>
+        </div>
+      </div>
+    </section>
+
     <section class="container catalog-section">
       <div class="catalog-meta">
         <span id="resultCount">Đang tải danh sách sách...</span>
-        <span class="meta-hint">Bấm vào bìa sách để xem chi tiết &amp; cảm nhận</span>
+        <span class="meta-hint">Bấm vào bìa sách để <strong>lật trang 3D</strong> • Bấm <strong>🎧 Nghe</strong> để phát Sách Nói</span>
       </div>
 
       <div class="book-grid" id="bookGrid"></div>
@@ -66,19 +111,20 @@
         <div class="empty-icon">📖</div>
         <h3>Không tìm thấy cuốn sách phù hợp</h3>
         <p>Thử từ khóa khác hoặc bấm xem tất cả chủ đề nhé.</p>
-        <button type="button" class="btn-primary" id="resetFilters">Xem tất cả sách</button>
+        <button type="button" class="btn-gold" id="resetFilters">Xem tất cả sách</button>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p><strong>Tủ Sách &amp; Giới Thiệu Sách — XUÂN HOÀ XE ĐẦU KÉO</strong></p>
-      <p class="footer-note">Chia sẻ tri thức, vững bước trên mọi cung đường.</p>
+      <div class="ornament ornament-sm" aria-hidden="true"><span></span>◆<span></span></div>
+      <p class="footer-brand"><strong>Tủ Sách &amp; Giới Thiệu Sách — XUÂN HOÀ XE ĐẦU KÉO</strong></p>
+      <p class="footer-note">Chia sẻ tri thức, nuôi dưỡng tâm hồn, vững bước trên mọi cung đường.</p>
     </div>
   </footer>
 
-  <!-- Modal chi tiet sach -->
+  <!-- Modal lật trang sách 3D + Sách nói -->
   <div class="modal-backdrop" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
     <div class="modal-card">
       <button type="button" class="modal-close" id="modalClose" aria-label="Đóng">×</button>
@@ -86,9 +132,31 @@
     </div>
   </div>
 
+  <!-- Thanh phát Sách Nói nổi ở đáy màn hình -->
+  <div class="audio-dock" id="audioDock" hidden>
+    <div class="audio-dock-inner">
+      <div class="dock-cover-wrap">
+        <img id="dockCover" src="" alt="" />
+        <div class="equalizer" id="dockEq" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="dock-info">
+        <strong id="dockTitle">Chưa chọn sách</strong>
+        <span id="dockAuthor">Nhấn nút Nghe để bắt đầu</span>
+      </div>
+      <div class="dock-controls">
+        <button type="button" class="dock-btn" id="dockPlayPause" title="Phát / Tạm dừng">⏸</button>
+        <button type="button" class="dock-btn dock-btn-sm" id="dockSpeed" title="Đổi tốc độ đọc">1.0x</button>
+        <button type="button" class="dock-btn dock-btn-sm" id="dockOpenBook" title="Mở sách">📖</button>
+        <button type="button" class="dock-btn dock-btn-sm" id="dockStop" title="Tắt sách nói">✕</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="data.js?v=137"></script>
-  <script src="app.js?v=137"></script>
+  <script src="data.js?v=200"></script>
+  <script src="app.js?v=200"></script>
 </body>
 </html>

@@ -4,6 +4,18 @@
   let searchQuery = "";
   let sortBy = "featured";
 
+  // Trang thai sach noi (Web Speech API)
+  const synth = window.speechSynthesis || null;
+  let audioBook = null;
+  let isPlaying = false;
+  let isPaused = false;
+  let playbackRate = 1.0;
+  let currentUtterance = null;
+  let currentModalBookId = null;
+  let currentFlipPage = 0;
+
+  const speeds = [0.85, 1.0, 1.25, 1.5];
+
   const bookGrid = document.getElementById("bookGrid");
   const tagBar = document.getElementById("tagBar");
   const searchInput = document.getElementById("searchInput");
@@ -18,6 +30,20 @@
   const themeToggle = document.getElementById("themeToggle");
   const themeIcon = document.getElementById("themeIcon");
   const toastEl = document.getElementById("toast");
+  const randomAudioBtn = document.getElementById("randomAudioBtn");
+  const statTotal = document.getElementById("statTotal");
+  const statCategories = document.getElementById("statCategories");
+
+  // Audio dock elements
+  const audioDock = document.getElementById("audioDock");
+  const dockCover = document.getElementById("dockCover");
+  const dockTitle = document.getElementById("dockTitle");
+  const dockAuthor = document.getElementById("dockAuthor");
+  const dockEq = document.getElementById("dockEq");
+  const dockPlayPause = document.getElementById("dockPlayPause");
+  const dockSpeed = document.getElementById("dockSpeed");
+  const dockOpenBook = document.getElementById("dockOpenBook");
+  const dockStop = document.getElementById("dockStop");
 
   function normalize(str) {
     return (str || "")
@@ -25,6 +51,20 @@
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .replace(/đ/g, "d");
+  }
+
+  function stripHtml(html) {
+    const tmp = document.createElement("div");
+    tmp.innerHTML = html || "";
+    return (tmp.textContent || tmp.innerText || "").replace(/\s+/g, " ").trim();
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
   function renderStars(rating) {
@@ -46,14 +86,180 @@
     clearTimeout(showToast._timer);
     showToast._timer = setTimeout(() => {
       toastEl.hidden = true;
-    }, 2400);
+    }, 2600);
   }
 
+  // ===== SÁCH NÓI (VIETNAMESE WEB SPEECH) =====
+  function pickVietnameseVoice() {
+    if (!synth) return null;
+    const voices = synth.getVoices() || [];
+    return (
+      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("vi-vn")) ||
+      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("vi")) ||
+      null
+    );
+  }
+
+  function buildSpeechText(book) {
+    const author = (book.authors || []).join(", ");
+    const desc = stripHtml(book.description);
+    return `Sách: ${book.title}. Tác giả: ${author}. ${desc}. Cảm ơn bạn đã lắng nghe tại Tủ Sách Xuân Hoà Xe Đầu Kéo.`;
+  }
+
+  function updateAudioUI() {
+    if (audioBook) {
+      audioDock.hidden = false;
+      document.body.classList.add("audio-active");
+      dockCover.src = audioBook.cover || "";
+      dockTitle.textContent = audioBook.title;
+      dockAuthor.textContent =
+        isPlaying && !isPaused
+          ? `Đang đọc • ${(audioBook.authors || []).join(", ")}`
+          : `Đang tạm dừng • ${(audioBook.authors || []).join(", ")}`;
+      dockPlayPause.textContent = isPlaying && !isPaused ? "⏸" : "▶";
+      dockSpeed.textContent = `${playbackRate.toFixed(playbackRate === 1 || playbackRate === 1.5 ? 1 : 2)}x`;
+      dockEq.classList.toggle("paused", !isPlaying || isPaused);
+    } else {
+      audioDock.hidden = true;
+      document.body.classList.remove("audio-active");
+    }
+
+    // Cap nhat nut nghe tren the sach
+    document.querySelectorAll(".btn-card-audio").forEach((btn) => {
+      const id = Number(btn.getAttribute("data-audio-id"));
+      const active = audioBook && audioBook.id === id && isPlaying && !isPaused;
+      btn.classList.toggle("playing", Boolean(active));
+      btn.innerHTML = active ? "⏸ Đang đọc" : "🎧 Nghe";
+    });
+
+    // Cap nhat nut nghe trong modal neu dang mo
+    const modalBtn = document.getElementById("modalAudioPlay");
+    const modalStatus = document.getElementById("modalAudioStatus");
+    const modalSpeedBtn = document.getElementById("modalAudioSpeed");
+    if (modalBtn && currentModalBookId) {
+      const thisActive = audioBook && audioBook.id === currentModalBookId && isPlaying && !isPaused;
+      const thisPaused = audioBook && audioBook.id === currentModalBookId && isPaused;
+      modalBtn.textContent = thisActive
+        ? "⏸ Tạm dừng đọc"
+        : thisPaused
+        ? "▶ Tiếp tục nghe"
+        : "🎧 Nghe Sách Nói";
+      if (modalStatus) {
+        modalStatus.textContent = thisActive
+          ? "🔊 Đang phát giọng đọc AI..."
+          : thisPaused
+          ? "⏸ Đã tạm dừng"
+          : "Sẵn sàng đọc to tóm tắt & cảm nhận";
+      }
+      if (modalSpeedBtn) {
+        modalSpeedBtn.textContent = `Tốc độ ${playbackRate}x`;
+      }
+    }
+  }
+
+  function stopAudio() {
+    if (synth) {
+      try {
+        synth.cancel();
+      } catch (e) {}
+    }
+    currentUtterance = null;
+    audioBook = null;
+    isPlaying = false;
+    isPaused = false;
+    updateAudioUI();
+  }
+
+  function playBookAudio(book) {
+    if (!synth) {
+      showToast("Trình duyệt chưa hỗ trợ giọng đọc tự động.");
+      return;
+    }
+
+    // Neu dang phat dung cuon nay -> tam dung / tiep tuc
+    if (audioBook && audioBook.id === book.id && isPlaying) {
+      if (isPaused) {
+        synth.resume();
+        isPaused = false;
+      } else {
+        synth.pause();
+        isPaused = true;
+      }
+      updateAudioUI();
+      return;
+    }
+
+    try {
+      synth.cancel();
+    } catch (e) {}
+
+    audioBook = book;
+    isPlaying = true;
+    isPaused = false;
+
+    const utter = new SpeechSynthesisUtterance(buildSpeechText(book));
+    utter.lang = "vi-VN";
+    utter.rate = playbackRate;
+    const viVoice = pickVietnameseVoice();
+    if (viVoice) utter.voice = viVoice;
+
+    utter.onend = () => {
+      if (audioBook && audioBook.id === book.id) {
+        isPlaying = false;
+        isPaused = false;
+        updateAudioUI();
+      }
+    };
+    utter.onerror = () => {
+      isPlaying = false;
+      isPaused = false;
+      updateAudioUI();
+    };
+
+    currentUtterance = utter;
+    synth.speak(utter);
+    updateAudioUI();
+    showToast(`🎧 Đang phát sách nói: ${book.title}`);
+  }
+
+  function cycleSpeed() {
+    const idx = speeds.indexOf(playbackRate);
+    playbackRate = speeds[(idx + 1) % speeds.length];
+    if (audioBook && isPlaying) {
+      const targetBook = audioBook;
+      isPlaying = false;
+      isPaused = false;
+      playBookAudio(targetBook);
+    } else {
+      updateAudioUI();
+    }
+  }
+
+  if (synth && typeof synth.onvoiceschanged !== "undefined") {
+    synth.onvoiceschanged = () => pickVietnameseVoice();
+  }
+
+  dockPlayPause.addEventListener("click", () => {
+    if (audioBook) playBookAudio(audioBook);
+  });
+  dockSpeed.addEventListener("click", cycleSpeed);
+  dockOpenBook.addEventListener("click", () => {
+    if (audioBook) openModal(audioBook.id);
+  });
+  dockStop.addEventListener("click", stopAudio);
+
+  randomAudioBtn.addEventListener("click", () => {
+    if (!books.length) return;
+    const b = books[Math.floor(Math.random() * books.length)];
+    openModal(b.id, true);
+    playBookAudio(b);
+  });
+
+  // ===== THEME =====
   function initTheme() {
-    const saved = localStorage.getItem("tu-sach-theme");
-    const theme = saved || "light";
-    document.documentElement.setAttribute("data-theme", theme);
-    themeIcon.textContent = theme === "dark" ? "☀️" : "🌙";
+    const saved = localStorage.getItem("tu-sach-theme") || "light";
+    document.documentElement.setAttribute("data-theme", saved);
+    themeIcon.textContent = saved === "dark" ? "☀️" : "🌙";
   }
 
   themeToggle.addEventListener("click", () => {
@@ -63,10 +269,16 @@
     themeIcon.textContent = cur === "dark" ? "☀️" : "🌙";
   });
 
+  // ===== TAGS & STATS =====
   function buildTags() {
-    const tagSet = new Set();
-    books.forEach((b) => (b.tags || []).forEach((t) => tagSet.add(t)));
-    const tags = Array.from(tagSet).sort((a, b) => a.localeCompare(b, "vi"));
+    const tagCounts = new Map();
+    books.forEach((b) =>
+      (b.tags || []).forEach((t) => tagCounts.set(t, (tagCounts.get(t) || 0) + 1))
+    );
+    const tags = Array.from(tagCounts.keys()).sort((a, b) => a.localeCompare(b, "vi"));
+
+    if (statTotal) statTotal.textContent = String(books.length);
+    if (statCategories) statCategories.textContent = String(tags.length);
 
     tagBar.innerHTML = "";
     const allBtn = document.createElement("button");
@@ -84,7 +296,7 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "tag-pill" + (activeTag === t ? " active" : "");
-      btn.textContent = t;
+      btn.textContent = `${t} (${tagCounts.get(t)})`;
       btn.addEventListener("click", () => {
         activeTag = activeTag === t ? "ALL" : t;
         buildTags();
@@ -100,7 +312,7 @@
       if (activeTag !== "ALL" && !(b.tags || []).includes(activeTag)) return false;
       if (!q) return true;
       const haystack = normalize(
-        [b.title, (b.authors || []).join(" "), b.publisher, (b.tags || []).join(" "), b.description].join(" ")
+        [b.title, (b.authors || []).join(" "), b.publisher, (b.tags || []).join(" "), stripHtml(b.description)].join(" ")
       );
       return haystack.includes(q);
     });
@@ -118,17 +330,9 @@
     return list;
   }
 
-  function escapeHtml(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
   function render() {
     const list = getFilteredBooks();
-    resultCount.textContent = `Hiển thị ${list.length} / ${books.length} cuốn sách`;
+    resultCount.innerHTML = `Hiển thị <strong>${list.length} / ${books.length}</strong> cuốn sách`;
 
     if (list.length === 0) {
       bookGrid.innerHTML = "";
@@ -138,55 +342,139 @@
 
     emptyState.hidden = true;
     bookGrid.innerHTML = list
-      .map((b) => {
+      .map((b, i) => {
         const author = escapeHtml((b.authors || []).join(", "));
         const tagsHtml = (b.tags || [])
-          .slice(0, 3)
+          .slice(0, 2)
           .map((t) => `<span class="mini-tag">${escapeHtml(t)}</span>`)
           .join("");
+        const delay = Math.min(i * 18, 280);
+        const isThisPlaying = audioBook && audioBook.id === b.id && isPlaying && !isPaused;
         return `
-          <button type="button" class="book-card" data-id="${b.id}" aria-label="Xem chi tiết ${escapeHtml(b.title)}">
-            <div class="cover-wrap">
-              <img src="${escapeHtml(b.cover)}" alt="Bìa sách ${escapeHtml(b.title)}" loading="lazy" />
-            </div>
+          <article class="book-card" style="animation-delay:${delay}ms">
+            <button type="button" class="card-cover-btn" data-id="${b.id}" aria-label="Lật mở sách ${escapeHtml(b.title)}">
+              <div class="cover-3d-wrap">
+                <img src="${escapeHtml(b.cover)}" alt="Bìa sách ${escapeHtml(b.title)}" loading="lazy" />
+              </div>
+              <span class="cover-hover-badge">📖 Lật trang 3D</span>
+            </button>
             <div class="card-body">
-              <h3 class="card-title">${escapeHtml(b.title)}</h3>
+              <h3 class="card-title" data-id="${b.id}">${escapeHtml(b.title)}</h3>
               <div class="card-author">${author}</div>
               <div class="card-rating">
                 <span class="stars" aria-hidden="true">${renderStars(b.rating)}</span>
                 <span class="rating-num">${b.rating}/5</span>
               </div>
               <div class="card-tags">${tagsHtml}</div>
+              <div class="card-footer-actions">
+                <button type="button" class="btn-card-read" data-id="${b.id}">📖 Mở sách</button>
+                <button type="button" class="btn-card-audio${isThisPlaying ? " playing" : ""}" data-audio-id="${b.id}">${isThisPlaying ? "⏸ Đang đọc" : "🎧 Nghe"}</button>
+              </div>
             </div>
-          </button>
+          </article>
         `;
       })
       .join("");
 
-    bookGrid.querySelectorAll(".book-card").forEach((card) => {
-      card.addEventListener("click", () => {
-        const id = Number(card.getAttribute("data-id"));
-        openModal(id);
+    bookGrid.querySelectorAll("[data-id]").forEach((el) => {
+      el.addEventListener("click", () => {
+        openModal(Number(el.getAttribute("data-id")));
+      });
+    });
+
+    bookGrid.querySelectorAll("[data-audio-id]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const id = Number(btn.getAttribute("data-audio-id"));
+        const book = books.find((x) => x.id === id);
+        if (book) playBookAudio(book);
       });
     });
   }
 
-  function openModal(bookId) {
+  // ===== MODAL LẬT TRANG SÁCH 3D =====
+  function getFlipPages(book) {
+    const plain = stripHtml(book.description);
+    const noteIdx = plain.indexOf("Ghi chú cảm nhận");
+    const intro = noteIdx > 0 ? plain.slice(0, noteIdx).trim() : plain;
+    const note = noteIdx > 0 ? plain.slice(noteIdx).trim() : "Một cuốn sách giá trị rất đáng để đọc và suy ngẫm.";
+    return [
+      {
+        kicker: "Trang 1 • Giới thiệu",
+        title: book.title,
+        text: `<p>${escapeHtml(intro)}</p>`,
+      },
+      {
+        kicker: "Trang 2 • Cảm nhận",
+        title: "XUÂN HOÀ XE ĐẦU KÉO",
+        text: `<p style="font-style:italic;">${escapeHtml(note)}</p><p>Mỗi cuốn sách hay là một người bạn đồng hành tin cậy trên những chặng đường dài.</p>`,
+      },
+      {
+        kicker: "Trang 3 • Xuất bản",
+        title: "Thông tin cuốn sách",
+        text: `<p><strong>Tác giả:</strong> ${escapeHtml((book.authors || []).join(", "))}<br/>
+               <strong>Nhà xuất bản:</strong> ${escapeHtml(book.publisher || "—")}<br/>
+               <strong>Phát hành:</strong> ${formatDate(book.pubdate)}<br/>
+               <strong>Đánh giá:</strong> ${book.rating} / 5 sao<br/>
+               <strong>Thể loại:</strong> ${escapeHtml((book.tags || []).join(", "))}</p>`,
+      },
+    ];
+  }
+
+  function renderFlipPageContent(book) {
+    const pages = getFlipPages(book);
+    const p = pages[currentFlipPage];
+    const pageEl = document.getElementById("insidePageArea");
+    if (!pageEl) return;
+    pageEl.classList.remove("page-turn-indicator");
+    void pageEl.offsetWidth;
+    pageEl.classList.add("page-turn-indicator");
+    pageEl.innerHTML = `
+      <div class="inside-page-kicker">${p.kicker}</div>
+      <h4 class="inside-page-title">${escapeHtml(p.title)}</h4>
+      <div class="inside-page-text">${p.text}</div>
+      <div class="inside-page-footer">
+        <span>Trang ${currentFlipPage + 1} / ${pages.length}</span>
+        <span>XUÂN HOÀ</span>
+      </div>
+    `;
+  }
+
+  function openModal(bookId, autoOpenCover = true) {
     const idx = books.findIndex((b) => b.id === bookId);
     if (idx === -1) return;
     const b = books[idx];
+    currentModalBookId = b.id;
+    currentFlipPage = 0;
+
     const prevBook = books[(idx - 1 + books.length) % books.length];
     const nextBook = books[(idx + 1) % books.length];
-
     const tagsHtml = (b.tags || [])
       .map((t) => `<span class="detail-tag">${escapeHtml(t)}</span>`)
       .join("");
 
     modalBody.innerHTML = `
-      <div class="detail-grid">
-        <div class="detail-cover">
-          <img src="${escapeHtml(b.cover)}" alt="Bìa sách ${escapeHtml(b.title)}" />
+      <div class="modal-layout">
+        <div class="flip-stage">
+          <div class="flip-book" id="flipBook" title="Bấm để lật mở hoặc gấp bìa sách">
+            <div class="flip-pages-inside" id="insidePageArea"></div>
+            <div class="flip-cover">
+              <div class="flip-face flip-front">
+                <img src="${escapeHtml(b.cover)}" alt="Bìa sách ${escapeHtml(b.title)}" />
+              </div>
+              <div class="flip-face flip-back">
+                <span style="font-size:1.5rem;">✦</span>
+                <p class="flip-back-quote">“Đọc một trang sách hay hôm nay, mở ra một chân trời mới ngày mai.”</p>
+                <small style="letter-spacing:0.12em;font-weight:700;">XUÂN HOÀ XE ĐẦU KÉO</small>
+              </div>
+            </div>
+          </div>
+          <div class="flip-hint-row">
+            <button type="button" class="btn-outline" id="toggleFlipCover">📖 Lật mở bìa sách</button>
+            <button type="button" class="btn-outline" id="nextFlipPage">Trang sau ↷</button>
+          </div>
         </div>
+
         <div class="detail-info">
           <h2 id="modalTitle">${escapeHtml(b.title)}</h2>
           <p class="detail-author">${escapeHtml((b.authors || []).join(", "))}</p>
@@ -194,26 +482,79 @@
             <span class="stars">${renderStars(b.rating)}</span>
             <strong>${b.rating} / 5</strong>
           </div>
+
+          <div class="audiobook-box">
+            <div class="audiobook-head">
+              <strong>🎧 SÁCH NÓI TRỰC TUYẾN</strong>
+              <span class="audiobook-status" id="modalAudioStatus">Sẵn sàng đọc to tóm tắt &amp; cảm nhận</span>
+            </div>
+            <div class="audiobook-controls">
+              <button type="button" class="btn-gold" id="modalAudioPlay">🎧 Nghe Sách Nói</button>
+              <button type="button" class="audio-speed-btn" id="modalAudioSpeed">Tốc độ ${playbackRate}x</button>
+              <button type="button" class="audio-speed-btn" id="modalAudioStop">⏹ Dừng</button>
+            </div>
+          </div>
+
           <div class="detail-meta">
             <div><span>Nhà xuất bản</span><strong>${escapeHtml(b.publisher || "—")}</strong></div>
             <div><span>Ngày phát hành</span><strong>${formatDate(b.pubdate)}</strong></div>
             <div><span>Ngôn ngữ</span><strong>${escapeHtml(b.language || "Tiếng Việt")}</strong></div>
-            <div><span>ISBN</span><strong>${escapeHtml(b.isbn || "—")}</strong></div>
           </div>
+
           <div class="detail-tags">${tagsHtml}</div>
           <div class="detail-desc">${b.description || "<p>Chưa có mô tả.</p>"}</div>
+
           <div class="detail-actions">
-            <button type="button" class="btn-primary" id="copyBookLink">🔗 Sao chép link cuốn này</button>
-            <button type="button" class="btn-secondary" id="prevBookBtn">← ${escapeHtml(prevBook.title)}</button>
-            <button type="button" class="btn-secondary" id="nextBookBtn">${escapeHtml(nextBook.title)} →</button>
+            <button type="button" class="btn-navy" id="copyBookLink">🔗 Sao chép link cuốn này</button>
+            <button type="button" class="btn-outline" id="prevBookBtn">← ${escapeHtml(prevBook.title)}</button>
+            <button type="button" class="btn-outline" id="nextBookBtn">${escapeHtml(nextBook.title)} →</button>
           </div>
         </div>
       </div>
     `;
 
+    renderFlipPageContent(b);
+    updateAudioUI();
+
     bookModal.hidden = false;
     document.body.classList.add("modal-open");
     history.replaceState(null, "", `#sach-${b.id}`);
+
+    const flipBook = document.getElementById("flipBook");
+    const toggleBtn = document.getElementById("toggleFlipCover");
+    const nextPageBtn = document.getElementById("nextFlipPage");
+
+    function setOpenState(open) {
+      flipBook.classList.toggle("is-open", open);
+      toggleBtn.textContent = open ? "📕 Gấp bìa sách" : "📖 Lật mở bìa sách";
+    }
+
+    flipBook.addEventListener("click", () => {
+      const open = !flipBook.classList.contains("is-open");
+      setOpenState(open);
+    });
+    toggleBtn.addEventListener("click", () => {
+      const open = !flipBook.classList.contains("is-open");
+      setOpenState(open);
+    });
+    nextPageBtn.addEventListener("click", () => {
+      if (!flipBook.classList.contains("is-open")) {
+        setOpenState(true);
+      } else {
+        currentFlipPage = (currentFlipPage + 1) % 3;
+        renderFlipPageContent(b);
+      }
+    });
+
+    if (autoOpenCover) {
+      setTimeout(() => {
+        if (currentModalBookId === b.id) setOpenState(true);
+      }, 360);
+    }
+
+    document.getElementById("modalAudioPlay").addEventListener("click", () => playBookAudio(b));
+    document.getElementById("modalAudioSpeed").addEventListener("click", cycleSpeed);
+    document.getElementById("modalAudioStop").addEventListener("click", stopAudio);
 
     document.getElementById("copyBookLink").addEventListener("click", () => {
       const url = `${window.location.origin}${window.location.pathname}#sach-${b.id}`;
@@ -229,6 +570,7 @@
 
   function closeModal() {
     bookModal.hidden = true;
+    currentModalBookId = null;
     document.body.classList.remove("modal-open");
     if (window.location.hash.startsWith("#sach-")) {
       history.replaceState(null, "", window.location.pathname + window.location.search);
@@ -277,7 +619,6 @@
   buildTags();
   render();
 
-  // Mo thang cuon sach neu co hash #sach-ID
   const match = window.location.hash.match(/^#sach-(\d+)$/);
   if (match) {
     openModal(Number(match[1]));
