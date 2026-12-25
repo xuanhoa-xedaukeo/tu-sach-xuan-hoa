@@ -1,16 +1,14 @@
 # Tủ Sách & Giới Thiệu Sách — XUÂN HOÀ XE ĐẦU KÉO
 
-Trang web giới thiệu sách tĩnh (chạy 24/7 trên GitHub Pages), tuyển chọn những cuốn sách hay về **phát triển bản thân**, **sống khoẻ** và **kinh doanh** kèm ghi chú cảm nhận từ **XUÂN HOÀ XE ĐẦU KÉO**.
+Trang web giới thiệu sách tĩnh (chạy 24/7 trên GitHub Pages), tuyển chọn **137 cuốn sách hay nhất mọi thời đại** về **phát triển bản thân**, **tâm linh & tỉnh thức**, **kinh doanh**, **sống khoẻ** và **văn học kinh điển** kèm ghi chú cảm nhận từ **XUÂN HOÀ XE ĐẦU KÉO**.
 
-## Link xem trực tuyến
-https://xuanhoa-xedaukeo.github.io/tu-sach-xuan-hoa/
+## Link xem trang web trực tuyến (gửi cho nhóm)
+**https://xuanhoa-xedaukeo.github.io/tu-sach-xuan-hoa/**
 
-## Tính năng
-- Tìm kiếm nhanh (có hỗ trợ gõ tiếng Việt không dấu).
-- Lọc theo chủ đề / thể loại và sắp xếp theo đánh giá, ngày phát hành, tên sách.
-- Xem chi tiết từng cuốn sách kèm đánh giá sao và ghi chú cảm nhận.
-- Sao chép nhanh link từng cuốn sách để gửi vào nhóm Zalo/Facebook.
-- Chế độ giao diện Sáng / Tối, tối ưu cho điện thoại.
+## Thống kê bộ sưu tập
+- **Tổng số sách:** 137 cuốn (không trùng lặp)
+- **Ảnh bìa:** 137 ảnh bìa tiếng Việt phối màu theo thể loại
+- **Tính năng:** Tìm kiếm nhanh (hỗ trợ gõ không dấu), lọc theo chủ đề (`Phát triển bản thân`, `Tâm linh & Tỉnh thức`, `Kinh doanh`, `Văn học kinh điển`, `Sống khoẻ`, ...), sắp xếp theo đánh giá / năm phát hành / tên sách, hộp chi tiết sách kèm nút sao chép link từng cuốn, giao diện Sáng / Tối.
 
 ---
 *XUÂN HOÀ XE ĐẦU KÉO*
