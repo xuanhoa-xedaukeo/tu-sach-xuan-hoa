@@ -924,8 +924,190 @@ body.audio-active { padding-bottom: 92px; }
   justify-content: center;
 }
 
+/* Enhanced 3D Viewer Control Bar */
+.flip-book {
+  width: 270px;
+  height: 400px;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-book.is-tilted {
+  animation: showcaseTilt 4.8s ease-in-out infinite;
+}
+
+@keyframes showcaseTilt {
+  0%, 100% { transform: rotateY(-18deg) rotateX(4deg); }
+  50% { transform: rotateY(16deg) rotateX(-2deg); }
+}
+
+.flip-book::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: -10px;
+  bottom: 4px;
+  width: 10px;
+  background: repeating-linear-gradient(90deg, #e7d7b6 0px, #f7eedb 2px, #dcc79c 3px);
+  border-radius: 0 4px 4px 0;
+  transform: rotateY(70deg) translateZ(-2px);
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+.flip-leaf-anim {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px 14px 14px 4px;
+  background: linear-gradient(135deg, #fffdf7 0%, #f3e8d2 100%);
+  border: 1px solid #dfd2b5;
+  transform-origin: left center;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+}
+
+.flip-leaf-anim.turn-next {
+  animation: leafTurnNext 0.58s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+}
+
+.flip-leaf-anim.turn-prev {
+  animation: leafTurnPrev 0.58s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+}
+
+@keyframes leafTurnNext {
+  0% { opacity: 0.96; transform: rotateY(0deg); }
+  50% { opacity: 0.98; transform: rotateY(-92deg) skewY(-2deg); }
+  100% { opacity: 0; transform: rotateY(-165deg); }
+}
+
+@keyframes leafTurnPrev {
+  0% { opacity: 0.96; transform: rotateY(-165deg); }
+  50% { opacity: 0.98; transform: rotateY(-80deg) skewY(2deg); }
+  100% { opacity: 0; transform: rotateY(0deg); }
+}
+
+.viewer-toolbar {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 8px 20px rgba(11, 22, 40, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.viewer-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.viewer-nav-btn {
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.viewer-nav-btn:hover:not(:disabled) {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+  color: var(--gold-dark);
+}
+
+.viewer-nav-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.viewer-nav-btn.is-active {
+  background: linear-gradient(135deg, #f3d27a, #c9972c);
+  border-color: #c9972c;
+  color: #0b1628;
+}
+
+.viewer-page-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gold-dark);
+  background: var(--gold-soft);
+  border: 1px solid rgba(201, 151, 44, 0.3);
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .viewer-page-pill { color: var(--gold-light); }
+
+.viewer-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.viewer-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: var(--border);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.viewer-dot.active {
+  width: 24px;
+  background: linear-gradient(90deg, #c9972c, #f3d27a);
+}
+
+.viewer-extra-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Reading Focus Mode (Phóng to đọc) */
+.modal-card.is-zoomed {
+  max-width: 1120px;
+}
+
+.modal-card.is-zoomed .modal-layout {
+  grid-template-columns: 390px 1fr;
+}
+
+.modal-card.is-zoomed .flip-book {
+  width: 340px;
+  height: 500px;
+}
+
+.modal-card.is-zoomed .inside-page-text {
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+
+.viewer-kbd-hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
 .page-turn-indicator {
-  animation: pageTurnIn 0.42s ease;
+  animation: pageTurnIn 0.44s ease;
 }
 
 @keyframes pageTurnIn {

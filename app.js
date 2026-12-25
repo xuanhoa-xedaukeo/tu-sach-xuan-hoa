@@ -405,27 +405,46 @@
         text: `<p>${escapeHtml(intro)}</p>`,
       },
       {
-        kicker: "Trang 2 • Cảm nhận",
-        title: "XUÂN HOÀ XE ĐẦU KÉO",
-        text: `<p style="font-style:italic;">${escapeHtml(note)}</p><p>Mỗi cuốn sách hay là một người bạn đồng hành tin cậy trên những chặng đường dài.</p>`,
+        kicker: "Trang 2 • Đánh giá",
+        title: "Điểm nhấn cuốn sách",
+        text: `<p style="font-size:1.15rem;color:#c9972c;letter-spacing:2px;margin:0 0 8px;">${renderStars(book.rating)} <strong style="font-size:0.95rem;color:#162032;">${book.rating}/5</strong></p>
+               <p><strong>Chủ đề nổi bật:</strong> ${escapeHtml((book.tags || []).join(" • "))}</p>
+               <p>Rất phù hợp để đọc thư giãn cuối ngày hoặc nghe <strong>Sách Nói</strong> khi đang di chuyển.</p>`,
       },
       {
-        kicker: "Trang 3 • Xuất bản",
-        title: "Thông tin cuốn sách",
+        kicker: "Trang 3 • Cảm nhận",
+        title: "XUÂN HOÀ XE ĐẦU KÉO",
+        text: `<p style="font-style:italic;border-left:3px solid #c9972c;padding-left:10px;">${escapeHtml(note)}</p>
+               <p>Mỗi cuốn sách hay là một người bạn đồng hành tin cậy trên những chặng đường dài.</p>`,
+      },
+      {
+        kicker: "Trang 4 • Xuất bản",
+        title: "Thông tin chi tiết",
         text: `<p><strong>Tác giả:</strong> ${escapeHtml((book.authors || []).join(", "))}<br/>
                <strong>Nhà xuất bản:</strong> ${escapeHtml(book.publisher || "—")}<br/>
                <strong>Phát hành:</strong> ${formatDate(book.pubdate)}<br/>
-               <strong>Đánh giá:</strong> ${book.rating} / 5 sao<br/>
-               <strong>Thể loại:</strong> ${escapeHtml((book.tags || []).join(", "))}</p>`,
+               <strong>Ngôn ngữ:</strong> ${escapeHtml(book.language || "Tiếng Việt")}<br/>
+               <strong>Mã sách:</strong> #${book.id}</p>`,
       },
     ];
   }
 
-  function renderFlipPageContent(book) {
+  function renderFlipPageContent(book, direction) {
     const pages = getFlipPages(book);
     const p = pages[currentFlipPage];
     const pageEl = document.getElementById("insidePageArea");
+    const leafEl = document.getElementById("flipLeafAnim");
+    const pillEl = document.getElementById("viewerPagePill");
+    const prevBtn = document.getElementById("prevFlipPage");
+    const nextBtn = document.getElementById("nextFlipPage");
     if (!pageEl) return;
+
+    if (leafEl && direction) {
+      leafEl.classList.remove("turn-next", "turn-prev");
+      void leafEl.offsetWidth;
+      leafEl.classList.add(direction === "prev" ? "turn-prev" : "turn-next");
+    }
+
     pageEl.classList.remove("page-turn-indicator");
     void pageEl.offsetWidth;
     pageEl.classList.add("page-turn-indicator");
@@ -438,12 +457,20 @@
         <span>XUÂN HOÀ</span>
       </div>
     `;
+
+    if (pillEl) pillEl.textContent = `Trang ${currentFlipPage + 1} / ${pages.length}`;
+    if (prevBtn) prevBtn.disabled = currentFlipPage === 0;
+    if (nextBtn) nextBtn.disabled = currentFlipPage === pages.length - 1;
+    document.querySelectorAll(".viewer-dot").forEach((dot, i) => {
+      dot.classList.toggle("active", i === currentFlipPage);
+    });
   }
 
   function openModal(bookId, autoOpenCover = true) {
     const idx = books.findIndex((b) => b.id === bookId);
     if (idx === -1) return;
     const b = books[idx];
+    const pages = getFlipPages(b);
     currentModalBookId = b.id;
     currentFlipPage = 0;
 
@@ -452,12 +479,19 @@
     const tagsHtml = (b.tags || [])
       .map((t) => `<span class="detail-tag">${escapeHtml(t)}</span>`)
       .join("");
+    const dotsHtml = pages
+      .map((_, i) => `<button type="button" class="viewer-dot${i === 0 ? " active" : ""}" data-page-idx="${i}" aria-label="Trang ${i + 1}"></button>`)
+      .join("");
+
+    const modalCardEl = bookModal.querySelector(".modal-card");
+    if (modalCardEl) modalCardEl.classList.remove("is-zoomed");
 
     modalBody.innerHTML = `
       <div class="modal-layout">
         <div class="flip-stage">
           <div class="flip-book" id="flipBook" title="Bấm để lật mở hoặc gấp bìa sách">
             <div class="flip-pages-inside" id="insidePageArea"></div>
+            <div class="flip-leaf-anim" id="flipLeafAnim" aria-hidden="true"></div>
             <div class="flip-cover">
               <div class="flip-face flip-front">
                 <img src="${escapeHtml(b.cover)}" alt="Bìa sách ${escapeHtml(b.title)}" />
@@ -469,9 +503,20 @@
               </div>
             </div>
           </div>
-          <div class="flip-hint-row">
-            <button type="button" class="btn-outline" id="toggleFlipCover">📖 Lật mở bìa sách</button>
-            <button type="button" class="btn-outline" id="nextFlipPage">Trang sau ↷</button>
+
+          <div class="viewer-toolbar">
+            <div class="viewer-nav-row">
+              <button type="button" class="viewer-nav-btn" id="prevFlipPage" title="Lật về trang trước">◀ Trước</button>
+              <span class="viewer-page-pill" id="viewerPagePill">Trang 1 / ${pages.length}</span>
+              <button type="button" class="viewer-nav-btn" id="nextFlipPage" title="Lật sang trang sau">Sau ▶</button>
+            </div>
+            <div class="viewer-dots">${dotsHtml}</div>
+            <div class="viewer-extra-row">
+              <button type="button" class="viewer-nav-btn" id="toggleFlipCover">📖 Lật mở bìa</button>
+              <button type="button" class="viewer-nav-btn" id="toggleTilt3D" title="Xoay 3D trưng bày sách">↺ Xoay 3D</button>
+              <button type="button" class="viewer-nav-btn" id="toggleZoomBook" title="Phóng to sách để đọc rõ hơn">🔍 Phóng to</button>
+            </div>
+            <div class="viewer-kbd-hint">Mẹo: Bấm vào bìa sách hoặc phím ← / → để lật trang</div>
           </div>
         </div>
 
@@ -513,7 +558,7 @@
       </div>
     `;
 
-    renderFlipPageContent(b);
+    renderFlipPageContent(b, null);
     updateAudioUI();
 
     bookModal.hidden = false;
@@ -522,28 +567,69 @@
 
     const flipBook = document.getElementById("flipBook");
     const toggleBtn = document.getElementById("toggleFlipCover");
+    const prevPageBtn = document.getElementById("prevFlipPage");
     const nextPageBtn = document.getElementById("nextFlipPage");
+    const tiltBtn = document.getElementById("toggleTilt3D");
+    const zoomBtn = document.getElementById("toggleZoomBook");
 
     function setOpenState(open) {
+      flipBook.classList.remove("is-tilted");
+      if (tiltBtn) tiltBtn.classList.remove("is-active");
       flipBook.classList.toggle("is-open", open);
-      toggleBtn.textContent = open ? "📕 Gấp bìa sách" : "📖 Lật mở bìa sách";
+      toggleBtn.textContent = open ? "📕 Gấp bìa" : "📖 Lật mở bìa";
     }
 
-    flipBook.addEventListener("click", () => {
-      const open = !flipBook.classList.contains("is-open");
-      setOpenState(open);
+    flipBook.addEventListener("click", () => setOpenState(!flipBook.classList.contains("is-open")));
+    toggleBtn.addEventListener("click", () => setOpenState(!flipBook.classList.contains("is-open")));
+
+    prevPageBtn.addEventListener("click", () => {
+      if (!flipBook.classList.contains("is-open")) {
+        setOpenState(true);
+        return;
+      }
+      if (currentFlipPage > 0) {
+        currentFlipPage--;
+        renderFlipPageContent(b, "prev");
+      }
     });
-    toggleBtn.addEventListener("click", () => {
-      const open = !flipBook.classList.contains("is-open");
-      setOpenState(open);
-    });
+
     nextPageBtn.addEventListener("click", () => {
       if (!flipBook.classList.contains("is-open")) {
         setOpenState(true);
-      } else {
-        currentFlipPage = (currentFlipPage + 1) % 3;
-        renderFlipPageContent(b);
+        return;
       }
+      if (currentFlipPage < pages.length - 1) {
+        currentFlipPage++;
+        renderFlipPageContent(b, "next");
+      }
+    });
+
+    document.querySelectorAll(".viewer-dot").forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const targetIdx = Number(dot.getAttribute("data-page-idx"));
+        if (!flipBook.classList.contains("is-open")) setOpenState(true);
+        if (targetIdx === currentFlipPage) return;
+        const dir = targetIdx > currentFlipPage ? "next" : "prev";
+        currentFlipPage = targetIdx;
+        renderFlipPageContent(b, dir);
+      });
+    });
+
+    tiltBtn.addEventListener("click", () => {
+      const active = !flipBook.classList.contains("is-tilted");
+      if (active) {
+        flipBook.classList.remove("is-open");
+        toggleBtn.textContent = "📖 Lật mở bìa";
+      }
+      flipBook.classList.toggle("is-tilted", active);
+      tiltBtn.classList.toggle("is-active", active);
+    });
+
+    zoomBtn.addEventListener("click", () => {
+      if (!modalCardEl) return;
+      const zoomed = modalCardEl.classList.toggle("is-zoomed");
+      zoomBtn.classList.toggle("is-active", zoomed);
+      zoomBtn.textContent = zoomed ? "🗗 Thu nhỏ" : "🔍 Phóng to";
     });
 
     if (autoOpenCover) {
@@ -582,7 +668,16 @@
     if (e.target === bookModal) closeModal();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !bookModal.hidden) closeModal();
+    if (bookModal.hidden) return;
+    if (e.key === "Escape") {
+      closeModal();
+    } else if (e.key === "ArrowRight") {
+      const nextBtn = document.getElementById("nextFlipPage");
+      if (nextBtn) nextBtn.click();
+    } else if (e.key === "ArrowLeft") {
+      const prevBtn = document.getElementById("prevFlipPage");
+      if (prevBtn) prevBtn.click();
+    }
   });
 
   searchInput.addEventListener("input", (e) => {
