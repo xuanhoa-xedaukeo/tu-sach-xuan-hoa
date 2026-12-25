@@ -2767,11 +2767,12 @@ window.BOOKS_DATA = [
     "isbn": "",
     "rating": 5.0,
     "tags": [
+      "Giao tiếp",
       "Phát triển bản thân"
     ],
     "language": "Tiếng Việt",
     "cover": "covers/book-145.jpg",
-    "description": "<p><strong>Khéo Ăn Nói Sẽ Có Được Thiên Hạ</strong> — <em>Trác Nhã</em>.</p><p>Nghệ thuật ứng xử tinh tế giúp mở rộng mối quan hệ và hóa giải mọi tình huống giao tiếp.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Kỷ luật, tập trung và giữ mối quan hệ chân thành là hành trang quý giá nhất trên mọi chặng đường.”</p>"
+    "description": "<p><strong>Khéo Ăn Nói Sẽ Có Được Thiên Hạ</strong> — <em>Trác Nhã</em> là cẩm nang thực tế về nghệ thuật giao tiếp, lắng nghe và ứng xử khéo léo trong công việc lẫn gia đình.</p><p><strong>Bí quyết dễ áp dụng:</strong><br/>• Nói lời chân thành, đúng lúc, đúng chỗ.<br/>• Biết lắng nghe và tôn trọng cảm xúc người đối diện.<br/>• Khéo léo từ chối hoặc góp ý mà vẫn giữ được thiện cảm và mối quan hệ lâu dài.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Lời nói chẳng mất tiền mua, lựa lời mà nói cho vừa lòng nhau — giao tiếp tốt mở ra vạn cơ hội.”</p>"
   },
   {
     "id": 146,
@@ -2880,5 +2881,45 @@ window.BOOKS_DATA = [
     "language": "Tiếng Việt",
     "cover": "covers/book-151.jpg",
     "description": "<p><strong>Tự Đào Giếng Trước Khi Chết Khát</strong> — <em>Harvey Mackay</em>.</p><p>Bí quyết xây dựng mạng lưới quan hệ chân thành và bền vững trước khi bạn thực sự cần đến.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Kỷ luật, tập trung và giữ mối quan hệ chân thành là hành trang quý giá nhất trên mọi chặng đường.”</p>"
+  },
+  {
+    "id": 152,
+    "title": "Hiệu Ứng Cánh Bướm",
+    "sort": "Hiệu Ứng Cánh Bướm",
+    "authors": [
+      "Ray Bradbury / Edward Lorenz"
+    ],
+    "publisher": "NXB Thế Giới",
+    "pubdate": "2022-01-01",
+    "isbn": "",
+    "rating": 5.0,
+    "tags": [
+      "Khoa học",
+      "Phát triển bản thân",
+      "Tư duy"
+    ],
+    "language": "Tiếng Việt",
+    "cover": "covers/book-152.jpg",
+    "description": "<p><strong>Hiệu Ứng Cánh Bướm</strong> cho thấy một cái đập cánh rất nhỏ hôm nay có thể tạo ra cả cơn bão lớn ở phía bên kia thế giới — và trong cuộc sống cũng vậy.</p><p><strong>Bài học cốt lõi:</strong><br/>• Một quyết định nhỏ, một lời nói tử tế hay một thói quen tốt mỗi ngày đều tích tụ thành kết quả lớn bất ngờ.<br/>• Đừng xem thường việc nhỏ — điều bạn làm hôm nay đang âm thầm định hình tương lai ngày mai.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Làm ăn đàng hoàng từ những việc nhỏ nhất mỗi ngày, uy tín tự khắc lớn dần theo thời gian.”</p>"
+  },
+  {
+    "id": 153,
+    "title": "Luật Hấp Dẫn",
+    "sort": "Luật Hấp Dẫn",
+    "authors": [
+      "Esther & Jerry Hicks"
+    ],
+    "publisher": "NXB Tổng Hợp TP.HCM",
+    "pubdate": "2021-01-01",
+    "isbn": "",
+    "rating": 5.0,
+    "tags": [
+      "Phát triển bản thân",
+      "Tâm linh & Tỉnh thức",
+      "Tư duy"
+    ],
+    "language": "Tiếng Việt",
+    "cover": "covers/book-153.jpg",
+    "description": "<p><strong>Luật Hấp Dẫn</strong> giải thích nguyên lý <em>“người như thế nào sẽ thu hút điều như thế ấy”</em> — suy nghĩ tích cực, lòng biết ơn và niềm tin vững chắc giúp bạn mở ra những cơ hội tốt đẹp.</p><p><strong>3 bước thực hành đơn giản:</strong><br/>1. <strong>Xác định rõ mong muốn:</strong> Nghĩ tích cực và biết mình thực sự cần gì.<br/>2. <strong>Tin tưởng &amp; biết ơn:</strong> Trân trọng những gì mình đang có để giữ năng lượng tốt.<br/>3. <strong>Hành động đều đặn:</strong> Suy nghĩ đúng luôn cần đi kèm sự nỗ lực bền bỉ mỗi ngày.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Giữ tâm thiện lành, sống biết ơn và làm việc hết mình thì đi đâu cũng gặp quý nhân giúp đỡ.”</p>"
   }
 ];
