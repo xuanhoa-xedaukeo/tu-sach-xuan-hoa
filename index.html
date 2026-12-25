@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1628'/%3E%3Cpath d='M16 18h14a6 6 0 0 1 6 6v24a4 4 0 0 0-4-4H16z' fill='%23D4AF37'/%3E%3Cpath d='M48 18H34a6 6 0 0 0-6 6v24a4 4 0 0 1 4-4h16z' fill='%23F7E7B4'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css?v=800" />
+  <link rel="stylesheet" href="style.css?v=900" />
 </head>
 <body>
   <header class="site-header">
@@ -177,8 +177,45 @@
       <div class="ornament ornament-sm" aria-hidden="true"><span></span>◆<span></span></div>
       <p class="footer-brand"><strong>Tủ Sách &amp; Giới Thiệu Sách — XUÂN HOÀ XE ĐẦU KÉO</strong></p>
       <p class="footer-note">Chia sẻ tri thức, nuôi dưỡng tâm hồn, vững bước trên mọi cung đường.</p>
+      <div class="share-bar">
+        <button type="button" class="share-btn share-fb" id="shareFbSite">📘 Chia sẻ Facebook</button>
+        <button type="button" class="share-btn share-zalo" id="shareZaloSite">💬 Chia sẻ Zalo</button>
+        <button type="button" class="share-btn share-copy" id="shareCopySite">🔗 Sao chép link gửi nhóm</button>
+      </div>
     </div>
   </footer>
+
+  <!-- Nút nổi Trợ Lý AI Tư Vấn Sách -->
+  <button type="button" class="ai-fab" id="aiFab" aria-label="Mở Trợ Lý AI Tư Vấn Sách" title="Trợ Lý AI Tư Vấn Sách">
+    <span class="ai-fab-icon">🤖</span>
+    <span class="ai-fab-label">Trợ lý AI</span>
+  </button>
+
+  <!-- Khung Chat Trợ Lý AI -->
+  <div class="ai-panel" id="aiPanel" role="dialog" aria-label="Trợ Lý Sách Xuân Hoà" hidden>
+    <div class="ai-header">
+      <div class="ai-title">
+        <span class="ai-avatar">🤖</span>
+        <div>
+          <strong>Trợ Lý Sách Xuân Hoà</strong>
+          <small>Tư vấn chọn sách trong 151 cuốn</small>
+        </div>
+      </div>
+      <button type="button" class="ai-close" id="aiClose" aria-label="Đóng trợ lý">×</button>
+    </div>
+    <div class="ai-messages" id="aiMessages"></div>
+    <div class="ai-chips" id="aiChips">
+      <button type="button" class="ai-chip" data-q="Sách học quản lý tiền và tài chính">💰 Quản lý tiền</button>
+      <button type="button" class="ai-chip" data-q="Sách kinh doanh lãnh đạo và đàm phán">🚗 Kinh doanh</button>
+      <button type="button" class="ai-chip" data-q="Sách sống bình an giảm lo âu tỉnh thức">🌿 Bình an</button>
+      <button type="button" class="ai-chip" data-q="Sách giúp ngủ ngon và sống khoẻ">😴 Sống khoẻ</button>
+      <button type="button" class="ai-chip" data-q="Gợi ý cho tôi một cuốn sách hay nhất">🎲 Gợi ý ngay</button>
+    </div>
+    <form class="ai-form" id="aiForm">
+      <input type="text" id="aiInput" placeholder="Hỏi trợ lý: vd 'sách giao tiếp', 'tóm tắt Đắc Nhân Tâm'..." autocomplete="off" />
+      <button type="submit" class="ai-send" aria-label="Gửi câu hỏi">➤</button>
+    </form>
+  </div>
 
   <!-- Modal lật trang sách 3D + Sách nói -->
   <div class="modal-backdrop" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
@@ -213,7 +250,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="data.js?v=800"></script>
-  <script src="app.js?v=800"></script>
+  <script src="data.js?v=900"></script>
+  <script src="app.js?v=900"></script>
 </body>
 </html>

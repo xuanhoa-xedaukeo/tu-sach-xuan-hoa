@@ -782,7 +782,9 @@
           <div class="detail-desc">${b.description || "<p>Chưa có mô tả.</p>"}</div>
 
           <div class="detail-actions">
-            <button type="button" class="btn-navy" id="copyBookLink">🔗 Sao chép link cuốn này</button>
+            <button type="button" class="btn-navy" id="copyBookLink">🔗 Sao chép link</button>
+            <button type="button" class="share-btn share-fb" id="modalShareFb">📘 Facebook</button>
+            <button type="button" class="share-btn share-zalo" id="modalShareZalo">💬 Zalo</button>
             <button type="button" class="btn-outline" id="prevBookBtn">← ${escapeHtml(prevBook.title)}</button>
             <button type="button" class="btn-outline" id="nextBookBtn">${escapeHtml(nextBook.title)} →</button>
           </div>
@@ -882,11 +884,15 @@
 
     document.getElementById("copyBookLink").addEventListener("click", () => {
       const url = `${window.location.origin}${window.location.pathname}#sach-${b.id}`;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(() => showToast("Đã sao chép link cuốn sách!"));
-      } else {
-        showToast(url);
-      }
+      copyShareText(`📚 ${b.title} — ${(b.authors || []).join(", ")}\nXem sách 3D & nghe Sách Nói tại Tủ Sách XUÂN HOÀ XE ĐẦU KÉO:\n${url}`);
+    });
+    document.getElementById("modalShareFb").addEventListener("click", () => {
+      const url = `${window.location.origin}${window.location.pathname}#sach-${b.id}`;
+      shareToFacebook(url, b.title);
+    });
+    document.getElementById("modalShareZalo").addEventListener("click", () => {
+      const url = `${window.location.origin}${window.location.pathname}#sach-${b.id}`;
+      shareToZalo(url, `📚 ${b.title} — Tủ Sách XUÂN HOÀ XE ĐẦU KÉO`);
     });
     document.getElementById("prevBookBtn").addEventListener("click", () => openModal(prevBook.id));
     document.getElementById("nextBookBtn").addEventListener("click", () => openModal(nextBook.id));
@@ -974,4 +980,190 @@
   if (match) {
     openModal(Number(match[1]));
   }
+
+  // ===== v900: CHIA SẺ ZALO / FACEBOOK =====
+  function copyShareText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast("Đã sao chép link & lời giới thiệu để dán vào Zalo/Facebook!"));
+    } else {
+      showToast("Hãy sao chép đường link trên thanh trình duyệt nhé!");
+    }
+  }
+
+  function shareToFacebook(url, title) {
+    if (navigator.share) {
+      navigator.share({ title, text: title, url }).catch(() => {
+        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, "_blank", "noopener");
+      });
+      return;
+    }
+    window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, "_blank", "noopener");
+  }
+
+  function shareToZalo(url, text) {
+    if (navigator.share) {
+      navigator.share({ title: text, text, url }).catch(() => {
+        copyShareText(`${text}\n${url}`);
+        window.open(`https://zalo.me/share?url=${encodeURIComponent(url)}`, "_blank", "noopener");
+      });
+      return;
+    }
+    copyShareText(`${text}\n${url}`);
+    window.open(`https://zalo.me/share?url=${encodeURIComponent(url)}`, "_blank", "noopener");
+  }
+
+  const siteUrl = () => `${window.location.origin}${window.location.pathname}`;
+  const shareFbSite = document.getElementById("shareFbSite");
+  const shareZaloSite = document.getElementById("shareZaloSite");
+  const shareCopySite = document.getElementById("shareCopySite");
+  if (shareFbSite) shareFbSite.addEventListener("click", () => shareToFacebook(siteUrl(), "Tủ Sách & Giới Thiệu Sách — XUÂN HOÀ XE ĐẦU KÉO"));
+  if (shareZaloSite) shareZaloSite.addEventListener("click", () => shareToZalo(siteUrl(), "📚 Mời cả nhóm ghé Tủ Sách & Sách Nói (151 cuốn) — XUÂN HOÀ XE ĐẦU KÉO:"));
+  if (shareCopySite) shareCopySite.addEventListener("click", () => copyShareText(`📚 Tủ Sách & Giới Thiệu Sách — XUÂN HOÀ XE ĐẦU KÉO (151 cuốn, lật trang 3D & Sách Nói miễn phí):\n${siteUrl()}`));
+
+  // ===== v900: TRỢ LÝ AI TƯ VẤN SÁCH =====
+  const aiFab = document.getElementById("aiFab");
+  const aiPanel = document.getElementById("aiPanel");
+  const aiClose = document.getElementById("aiClose");
+  const aiMessages = document.getElementById("aiMessages");
+  const aiForm = document.getElementById("aiForm");
+  const aiInput = document.getElementById("aiInput");
+  let aiGreeted = false;
+
+  const AI_STOP = new Set(["sach", "cuon", "cho", "toi", "minh", "ban", "voi", "cua", "ve", "la", "co", "khong", "hay", "nhat", "mot", "nhung", "cac", "giup", "muon", "tim", "goi", "y", "tu", "van", "doc", "nghe", "de", "va", "trong", "na", "nao", "gi", "the", "a", "oi"]);
+
+  function addAiMessage(role, html) {
+    if (!aiMessages) return;
+    const div = document.createElement("div");
+    div.className = `ai-msg ${role === "user" ? "ai-msg-user" : "ai-msg-bot"}`;
+    div.innerHTML = html;
+    aiMessages.appendChild(div);
+    aiMessages.scrollTop = aiMessages.scrollHeight;
+
+    div.querySelectorAll("[data-ai-open]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = Number(btn.getAttribute("data-ai-open"));
+        openModal(id, true);
+      });
+    });
+  }
+
+  function answerAiQuery(query) {
+    const qNorm = normalize(query);
+    if (!qNorm) return;
+
+    // 1. Truong hop hoi tom tat cuon sach cu the
+    if (qNorm.includes("tom tat") || qNorm.includes("noi dung")) {
+      const cleaned = qNorm.replace(/tom tat|noi dung|sach|cuon|ve/g, "").trim();
+      const hit = books.find((b) => cleaned && normalize(b.title).includes(cleaned));
+      if (hit) {
+        const plain = stripHtml(hit.description);
+        addAiMessage(
+          "bot",
+          `<strong>📖 ${escapeHtml(hit.title)}</strong> (${escapeHtml((hit.authors || []).join(", "))})<br/>${escapeHtml(plain.slice(0, 340))}${plain.length > 340 ? "…" : ""}<div class="ai-book-list"><button type="button" class="ai-book-item" data-ai-open="${hit.id}"><img src="${escapeHtml(hit.cover)}" alt=""/><div><strong>Mở sách 3D &amp; Nghe Sách Nói</strong><small>${hit.rating}/5 ★ • ${escapeHtml((hit.tags || []).slice(0, 2).join(", "))}</small></div></button></div>`
+        );
+        return;
+      }
+    }
+
+    // 2. Truong hop hoi goi y ngau nhien
+    if (qNorm.includes("ngau nhien") || (qNorm.includes("goi y") && qNorm.includes("hay nhat"))) {
+      const top = books.filter((b) => b.rating >= 5);
+      const pool = top.length ? top : books;
+      const picks = [];
+      while (picks.length < Math.min(3, pool.length)) {
+        const cand = pool[Math.floor(Math.random() * pool.length)];
+        if (!picks.some((x) => x.id === cand.id)) picks.push(cand);
+      }
+      renderAiBookRecs("Mình gợi ý 3 cuốn rất đáng đọc hôm nay:", picks);
+      return;
+    }
+
+    // 3. Mo rong tu khoa theo ngu nghia thuong gap
+    let expanded = qNorm;
+    if (/tien|giau|tai chinh|dau tu|tiet kiem|von/.test(qNorm)) expanded += " tai chinh kinh doanh tien giau dau tu";
+    if (/ngu|met|suc khoe|benh|an uong|khoe/.test(qNorm)) expanded += " song khoe suc khoe ngu enzyme";
+    if (/lo au|buon|binh an|stress|cang thang|chua lanh|tam linh|thien|tinh thuc/.test(qNorm)) expanded += " tam linh tinh thuc binh an hien tai hieu ve trai tim lo au";
+    if (/van tai|xe|lai|lam an|khach hang|dam phan|ban hang|lanh dao|kinh doanh/.test(qNorm)) expanded += " kinh doanh lanh dao dam phan thuyet phuc giao tiep tu huyet cam xuc";
+    if (/thoi quen|ky luat|tap trung|hieu suat|tri hoan/.test(qNorm)) expanded += " thoi quen ky luat tap trung hieu suat phat trien ban than";
+    if (/giao tiep|ung xu|an noi|quan he/.test(qNorm)) expanded += " giao tiep dac nhan tam thuyet phuc tu huyet cam xuc";
+
+    const tokens = expanded.split(/[^a-z0-9]+/).filter((w) => w.length >= 2 && !AI_STOP.has(w));
+    const scored = books
+      .map((b) => {
+        const hay = normalize([b.title, (b.authors || []).join(" "), (b.tags || []).join(" "), stripHtml(b.description)].join(" "));
+        const titleNorm = normalize(b.title);
+        let score = 0;
+        tokens.forEach((tk) => {
+          if (titleNorm.includes(tk)) score += 6;
+          if (hay.includes(tk)) score += 2;
+        });
+        if (b.rating >= 5) score += 0.5;
+        return { book: b, score };
+      })
+      .filter((x) => x.score > 1)
+      .sort((a, b) => b.score - a.score || b.book.rating - a.book.rating)
+      .slice(0, 4)
+      .map((x) => x.book);
+
+    if (scored.length) {
+      renderAiBookRecs(`Mình tìm được <strong>${scored.length} cuốn phù hợp nhất</strong> với nhu cầu của bạn:`, scored);
+    } else {
+      const fallback = books.slice(0, 3);
+      renderAiBookRecs("Chưa thấy từ khóa khớp chính xác, bạn thử tham khảo 3 cuốn nổi bật này nhé:", fallback);
+    }
+  }
+
+  function renderAiBookRecs(introHtml, list) {
+    const items = list
+      .map(
+        (b) => `
+        <button type="button" class="ai-book-item" data-ai-open="${b.id}">
+          <img src="${escapeHtml(b.cover)}" alt="" />
+          <div>
+            <strong>${escapeHtml(b.title)}</strong>
+            <small>${escapeHtml((b.authors || []).join(", "))} • ${b.rating}/5 ★</small>
+          </div>
+        </button>`
+      )
+      .join("");
+    addAiMessage("bot", `${introHtml}<div class="ai-book-list">${items}</div>`);
+  }
+
+  function openAiPanel() {
+    if (!aiPanel) return;
+    aiPanel.hidden = false;
+    if (!aiGreeted) {
+      aiGreeted = true;
+      addAiMessage(
+        "bot",
+        "Xin chào! 👋 Mình là <strong>Trợ Lý Sách Xuân Hoà</strong>.<br/>Bạn đang muốn tìm sách về chủ đề gì? (ví dụ: <em>quản lý tiền, ngủ ngon, giao tiếp, sống bình an</em> — hoặc bấm nhanh các nút gợi ý bên dưới nhé!)"
+      );
+    }
+    if (aiInput) aiInput.focus();
+  }
+
+  if (aiFab) {
+    aiFab.addEventListener("click", () => {
+      if (aiPanel.hidden) openAiPanel();
+      else aiPanel.hidden = true;
+    });
+  }
+  if (aiClose) aiClose.addEventListener("click", () => (aiPanel.hidden = true));
+  if (aiForm) {
+    aiForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = aiInput.value.trim();
+      if (!q) return;
+      addAiMessage("user", escapeHtml(q));
+      aiInput.value = "";
+      setTimeout(() => answerAiQuery(q), 220);
+    });
+  }
+  document.querySelectorAll(".ai-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const q = chip.getAttribute("data-q");
+      addAiMessage("user", escapeHtml(q));
+      setTimeout(() => answerAiQuery(q), 200);
+    });
+  });
 })();
