@@ -924,16 +924,96 @@
     }
   });
 
+  const searchForm = document.getElementById("searchForm");
+  const searchDropdown = document.getElementById("searchDropdown");
+
+  function renderSearchDropdown() {
+    if (!searchDropdown) return;
+    const q = normalize(searchQuery.trim());
+    if (!q) {
+      searchDropdown.hidden = true;
+      searchDropdown.innerHTML = "";
+      return;
+    }
+    const matches = books
+      .filter((b) => {
+        const hay = normalize([b.title, (b.authors || []).join(" "), b.publisher, (b.tags || []).join(" ")].join(" "));
+        return hay.includes(q);
+      })
+      .slice(0, 6);
+
+    if (!matches.length) {
+      searchDropdown.innerHTML = `<div class="search-dd-empty">Không thấy sách khớp “${escapeHtml(searchQuery)}”</div>`;
+      searchDropdown.hidden = false;
+      return;
+    }
+
+    searchDropdown.innerHTML = matches
+      .map(
+        (b) => `
+        <button type="button" class="search-dd-item" data-dd-id="${b.id}">
+          <img src="${escapeHtml(b.cover)}" alt="" />
+          <div>
+            <strong>${escapeHtml(b.title)}</strong>
+            <small>${escapeHtml((b.authors || []).join(", "))} • ${b.rating}/5 ★</small>
+          </div>
+        </button>`
+      )
+      .join("");
+    searchDropdown.hidden = false;
+    searchDropdown.querySelectorAll("[data-dd-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = Number(btn.getAttribute("data-dd-id"));
+        searchDropdown.hidden = true;
+        openModal(id, true);
+      });
+    });
+  }
+
+  function runFullSearchAndScroll() {
+    searchQuery = searchInput.value;
+    clearSearch.hidden = !searchQuery;
+    if (searchQuery.trim()) {
+      activeTag = "ALL";
+      activePath = "";
+      document.querySelectorAll(".path-card").forEach((c) => c.classList.remove("active"));
+      buildTags();
+    }
+    if (searchDropdown) searchDropdown.hidden = true;
+    render();
+    const meta = document.querySelector(".catalog-meta");
+    if (meta) meta.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  if (searchForm) {
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runFullSearchAndScroll();
+    });
+  }
+
   searchInput.addEventListener("input", (e) => {
     searchQuery = e.target.value;
     clearSearch.hidden = !searchQuery;
+    renderSearchDropdown();
     render();
+  });
+
+  searchInput.addEventListener("focus", () => {
+    if (searchQuery.trim()) renderSearchDropdown();
+  });
+
+  document.addEventListener("click", (e) => {
+    if (searchDropdown && searchForm && !searchForm.contains(e.target)) {
+      searchDropdown.hidden = true;
+    }
   });
 
   clearSearch.addEventListener("click", () => {
     searchQuery = "";
     searchInput.value = "";
     clearSearch.hidden = true;
+    if (searchDropdown) searchDropdown.hidden = true;
     searchInput.focus();
     render();
   });
@@ -1026,8 +1106,8 @@
   const shareZaloSite = document.getElementById("shareZaloSite");
   const shareCopySite = document.getElementById("shareCopySite");
   if (shareFbSite) shareFbSite.addEventListener("click", () => shareToFacebook(siteUrl(), "Tủ Sách & Giới Thiệu Sách — XUÂN HOÀ XE ĐẦU KÉO"));
-  if (shareZaloSite) shareZaloSite.addEventListener("click", () => shareToZalo(siteUrl(), "📚 Mời cả nhóm ghé Tủ Sách & Sách Nói (151 cuốn) — XUÂN HOÀ XE ĐẦU KÉO:"));
-  if (shareCopySite) shareCopySite.addEventListener("click", () => copyShareText(`📚 Tủ Sách & Giới Thiệu Sách — XUÂN HOÀ XE ĐẦU KÉO (151 cuốn, lật trang 3D & Sách Nói miễn phí):\n${siteUrl()}`));
+  if (shareZaloSite) shareZaloSite.addEventListener("click", () => shareToZalo(siteUrl(), `📚 Mời cả nhóm ghé Tủ Sách & Sách Nói (${books.length} cuốn) — XUÂN HOÀ XE ĐẦU KÉO:`));
+  if (shareCopySite) shareCopySite.addEventListener("click", () => copyShareText(`📚 Tủ Sách & Giới Thiệu Sách — XUÂN HOÀ XE ĐẦU KÉO (${books.length} cuốn, lật trang 3D & Sách Nói miễn phí):\n${siteUrl()}`));
 
   // ===== v900: TRỢ LÝ AI TƯ VẤN SÁCH =====
   const aiFab = document.getElementById("aiFab");
