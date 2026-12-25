@@ -172,7 +172,8 @@ body.audio-active { padding-bottom: 92px; }
 /* Hero */
 .hero {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  z-index: 20;
   background: linear-gradient(155deg, #071020 0%, #0f203b 52%, #192d4d 100%);
   color: #ffffff;
   padding: 54px 0 44px;
