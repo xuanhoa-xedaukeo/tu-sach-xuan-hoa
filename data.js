@@ -2921,5 +2921,25 @@ window.BOOKS_DATA = [
     "language": "Tiếng Việt",
     "cover": "covers/book-153.jpg",
     "description": "<p><strong>Luật Hấp Dẫn</strong> giải thích nguyên lý <em>“người như thế nào sẽ thu hút điều như thế ấy”</em> — suy nghĩ tích cực, lòng biết ơn và niềm tin vững chắc giúp bạn mở ra những cơ hội tốt đẹp.</p><p><strong>3 bước thực hành đơn giản:</strong><br/>1. <strong>Xác định rõ mong muốn:</strong> Nghĩ tích cực và biết mình thực sự cần gì.<br/>2. <strong>Tin tưởng &amp; biết ơn:</strong> Trân trọng những gì mình đang có để giữ năng lượng tốt.<br/>3. <strong>Hành động đều đặn:</strong> Suy nghĩ đúng luôn cần đi kèm sự nỗ lực bền bỉ mỗi ngày.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Giữ tâm thiện lành, sống biết ơn và làm việc hết mình thì đi đâu cũng gặp quý nhân giúp đỡ.”</p>"
+  },
+  {
+    "id": 154,
+    "title": "Sự Tích Cây Khế (Ăn Khế Trả Vàng)",
+    "sort": "Sự Tích Cây Khế (Ăn Khế Trả Vàng)",
+    "authors": [
+      "Truyện Cổ Tích Việt Nam"
+    ],
+    "publisher": "NXB Kim Đồng",
+    "pubdate": "2020-01-01",
+    "isbn": "",
+    "rating": 5.0,
+    "tags": [
+      "Nhân văn",
+      "Thiếu nhi",
+      "Văn học Việt Nam"
+    ],
+    "language": "Tiếng Việt",
+    "cover": "covers/book-154.jpg",
+    "description": "<p><strong>Sự Tích Cây Khế (Ăn Khế Trả Vàng)</strong> là truyện cổ tích dân gian Việt Nam quen thuộc, kể về hai anh em: người em hiền lành chịu khó được chim phượng hoàng đền ơn <em>“ăn một quả, trả cục vàng, may túi ba gang mang đi mà đựng”</em>, còn người anh vì tham lam may túi mười hai gang nên phải trả giá đắt.</p><p><strong>Bài học nhân sinh sâu sắc:</strong><br/>• Sống hiền lành, thật thà và biết đủ sẽ luôn gặp điều lành.<br/>• Lòng tham không đáy sẽ khiến người ta đánh mất tất cả những gì mình có.<br/>• Giữ chữ tín và biết ơn những người giúp đỡ mình.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Làm nghề gì cũng vậy, ăn chắc mặc bền và biết đủ luôn giúp mình ngủ ngon và đi xa bền vững.”</p>"
   }
 ];
