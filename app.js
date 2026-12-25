@@ -1013,6 +1013,15 @@
   }
 
   const siteUrl = () => `${window.location.origin}${window.location.pathname}`;
+  const backToTop = document.getElementById("backToTop");
+  if (backToTop) {
+    window.addEventListener("scroll", () => {
+      backToTop.classList.toggle("show", window.scrollY > 360);
+    }, { passive: true });
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
   const shareFbSite = document.getElementById("shareFbSite");
   const shareZaloSite = document.getElementById("shareZaloSite");
   const shareCopySite = document.getElementById("shareCopySite");

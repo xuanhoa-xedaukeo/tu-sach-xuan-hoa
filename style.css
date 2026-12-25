@@ -1853,6 +1853,52 @@ body.audio-active { padding-bottom: 92px; }
   margin-top: 12px;
 }
 
+/* ===== v1200: Back-to-Top Button ===== */
+.back-to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 84px;
+  z-index: 155;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 210, 122, 0.72);
+  background: linear-gradient(135deg, #f3d27a, #c9972c);
+  color: #0b1628;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(11, 22, 40, 0.34);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px);
+  transition: opacity 0.25s ease, transform 0.25s ease, box-shadow 0.2s ease;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(11, 22, 40, 0.45);
+}
+
+body.audio-active .back-to-top {
+  bottom: 160px;
+}
+
+@media (max-width: 560px) {
+  .btt-label { display: none; }
+  .back-to-top { width: 44px; padding: 0; justify-content: center; }
+}
+
 /* AI Assistant Floating Button */
 .ai-fab {
   position: fixed;
