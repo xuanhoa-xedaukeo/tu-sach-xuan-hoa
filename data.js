@@ -2081,11 +2081,13 @@ window.BOOKS_DATA = [
     "isbn": "",
     "rating": 5.0,
     "tags": [
-      "Phát triển bản thân"
+      "Giao tiếp",
+      "Phát triển bản thân",
+      "Tâm lý học"
     ],
     "language": "Tiếng Việt",
     "cover": "covers/book-107.jpg",
-    "description": "<p><strong>Tử Huyệt Cảm Xúc</strong> — <em>Roy Garn</em>.</p><p>Thấu hiểu 4 tử huyệt tâm lý để thuyết phục và thấu cảm lòng người.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Áp dụng từng bước nhỏ mỗi ngày để tạo ra sự thay đổi lớn và bền vững.”</p>"
+    "description": "<p><strong>Tử Huyệt Cảm Xúc</strong> — <em>Roy Garn</em> là cẩm nang kinh điển về tâm lý học giao tiếp giúp bạn hiểu điều gì thực sự thúc đẩy con người lắng nghe, tin tưởng và đồng thuận.</p><p><strong>4 Tử Huyệt Cảm Xúc cốt lõi:</strong><br/>1. <strong>Bản thân:</strong> Quan tâm đến sức khỏe, sự an toàn, thoải mái và giá trị cá nhân.<br/>2. <strong>Tiền bạc:</strong> Nhu cầu tiết kiệm, bảo toàn tài sản và nâng cao thu nhập.<br/>3. <strong>Tình yêu:</strong> Mong muốn được yêu thương, thấu hiểu và bảo vệ gia đình, người thân.<br/>4. <strong>Danh tiếng:</strong> Khao khát được tôn trọng, ghi nhận và có uy tín trong mắt mọi người.</p><p>Khi giao tiếp, đàm phán hay bán hàng, chỉ cần nói đúng vào tử huyệt cảm xúc của người nghe bằng sự chân thành, bạn sẽ dễ dàng tạo được thiện cảm và sự hợp tác lâu dài.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Trong nghề vận tải và kinh doanh, nói hay không bằng nói trúng điều khách hàng thật sự cần: sự an toàn, uy tín và đúng hẹn.”</p>"
   },
   {
     "id": 108,
