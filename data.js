@@ -18,7 +18,7 @@ window.BOOKS_DATA = [
     ],
     "language": "Tiếng Việt",
     "cover": "covers/book-1.jpg",
-    "description": "<p><strong>Thói Quen Nguyên Tử</strong> là cẩm nang thực tiễn giúp bạn xây dựng thói quen tốt và loại bỏ thói quen xấu bằng những thay đổi nhỏ chỉ 1% mỗi ngày.</p><p>Cuốn sách giới thiệu quy tắc 4 bước dễ áp dụng: <em>Rõ ràng – Hấp dẫn – Dễ dàng – Thỏa mãn</em>. Rất phù hợp cho người bận rộn, tài xế đường dài và người kinh doanh muốn duy trì kỷ luật bền vững.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Mỗi chuyến đi an toàn đều bắt đầu từ những thói quen kiểm tra nhỏ mỗi sáng.”</p>"
+    "description": "<p><strong>Thói Quen Nguyên Tử (Atomic Habits)</strong> — <em>James Clear</em> chứng minh rằng những thay đổi nhỏ chỉ <strong>1% mỗi ngày</strong> sẽ tạo nên bước nhảy vọt khổng lồ sau một năm.</p><p><strong>4 Quy luật vàng tạo thói quen tốt:</strong><br/>1. <strong>Rõ ràng:</strong> Đặt tín hiệu nhắc nhở ngay trước mắt.<br/>2. <strong>Hấp dẫn:</strong> Gắn thói quen mới với điều bạn thích.<br/>3. <strong>Dễ dàng:</strong> Bắt đầu nhỏ chỉ trong 2 phút mỗi ngày.<br/>4. <strong>Thỏa mãn:</strong> Tự thưởng ngay sau khi hoàn thành để duy trì động lực.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Mỗi chuyến đi an toàn đều bắt đầu từ những thói quen kiểm tra xe và giữ kỷ luật nhỏ mỗi sáng.”</p>"
   },
   {
     "id": 2,
@@ -38,7 +38,7 @@ window.BOOKS_DATA = [
     ],
     "language": "Tiếng Việt",
     "cover": "covers/book-2.jpg",
-    "description": "<p><strong>Đắc Nhân Tâm</strong> là tác phẩm kinh điển về nghệ thuật ứng xử, giao tiếp và tạo dựng niềm tin bền vững trong công việc cũng như cuộc sống.</p><p>Những nguyên tắc như lắng nghe chân thành, tôn trọng quan điểm người khác và khen ngợi đúng lúc giúp bạn xây dựng mối quan hệ tốt đẹp với đối tác, khách hàng và đồng nghiệp.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Uy tín trong nghề vận tải và kinh doanh đến từ cách mình đối xử tử tế với từng khách hàng.”</p>"
+    "description": "<p><strong>Đắc Nhân Tâm</strong> — <em>Dale Carnegie</em> là tác phẩm kinh điển nhất về nghệ thuật ứng xử, giao tiếp và thu phục lòng người.</p><p><strong>Những nguyên tắc cốt lõi dễ áp dụng:</strong><br/>• Không chỉ trích, oán trách hay than phiền vô ích.<br/>• Khen ngợi chân thành và ghi nhận đúng lúc.<br/>• Lắng nghe nhiều hơn, nhớ tên người đối diện và nói về điều họ quan tâm.<br/>• Tôn trọng quan điểm người khác để hóa giải mâu thuẫn êm đẹp.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Uy tín trong nghề vận tải và kinh doanh đến từ cách mình đối xử tử tế, đúng hẹn với từng khách hàng.”</p>"
   },
   {
     "id": 3,
@@ -58,7 +58,7 @@ window.BOOKS_DATA = [
     ],
     "language": "Tiếng Việt",
     "cover": "covers/book-3.jpg",
-    "description": "<p><strong>Sao Chúng Ta Lại Ngủ</strong> giải thích dễ hiểu vì sao giấc ngủ chất lượng là nền tảng của sự tỉnh táo, trí nhớ, hệ miễn dịch và tuổi thọ.</p><p>Cuốn sách đặc biệt hữu ích với người thường xuyên làm việc cường độ cao hoặc lái xe đường dài, cung cấp những mẹo thực tế để ngủ sâu hơn và phục hồi năng lượng nhanh hơn.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Ngủ đủ giấc không phải xa xỉ, đó là bảo hiểm an toàn tốt nhất trên mọi cung đường.”</p>"
+    "description": "<p><strong>Sao Chúng Ta Lại Ngủ</strong> — <em>Matthew Walker</em> giải mã khoa học giấc ngủ và lý do vì sao ngủ đủ giấc quyết định trực tiếp đến trí nhớ, sức khỏe và sự tỉnh táo.</p><p><strong>Mẹo thực tế để ngủ sâu và khỏe hơn:</strong><br/>• Giữ giờ đi ngủ và thức dậy cố định mỗi ngày.<br/>• Hạn chế cà phê sau đầu giờ chiều và tránh ánh sáng xanh trước khi ngủ.<br/>• Giữ phòng ngủ mát mẻ, tối và yên tĩnh để cơ thể phục hồi tối đa.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Ngủ đủ giấc không phải xa xỉ, đó là bảo hiểm an toàn tốt nhất trên mọi cung đường.”</p>"
   },
   {
     "id": 4,
@@ -78,7 +78,7 @@ window.BOOKS_DATA = [
     ],
     "language": "Tiếng Việt",
     "cover": "covers/book-4.jpg",
-    "description": "<p><strong>Tâm Lý Học Về Tiền</strong> gồm 19 câu chuyện ngắn sắc sảo cho thấy thành công tài chính phụ thuộc vào hành vi và sự kiên nhẫn hơn là những công thức phức tạp.</p><p>Đọc xong cuốn sách, bạn sẽ biết cách giữ bình tĩnh trước biến động, quản lý chi tiêu thông minh và xây dựng quỹ dự phòng vững chắc cho gia đình và doanh nghiệp.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Kiếm tiền đã khó, giữ tiền và để tiền phục vụ cuộc sống bình an còn quan trọng hơn.”</p>"
+    "description": "<p><strong>Tâm Lý Học Về Tiền</strong> — <em>Morgan Housel</em> chỉ ra rằng thành công tài chính phụ thuộc vào <strong>hành vi và sự kiên nhẫn</strong> hơn là những công thức phức tạp.</p><p><strong>Bài học đắt giá nhất trong sách:</strong><br/>• Giàu có là số tiền bạn <em>giữ lại được</em>, không phải số tiền bạn phô ra.<br/>• Luôn chừa khoảng an toàn (quỹ dự phòng) trước những biến cố bất ngờ.<br/>• Biết thế nào là “đủ” để không bao giờ đánh đổi bình an lấy rủi ro mù quáng.<br/>• Thời gian và lãi kép là đồng minh mạnh nhất của người kiên nhẫn.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Kiếm tiền đã khó, giữ tiền và để tiền phục vụ cuộc sống bình an cho gia đình còn quan trọng hơn.”</p>"
   },
   {
     "id": 5,
@@ -99,7 +99,7 @@ window.BOOKS_DATA = [
     ],
     "language": "Tiếng Việt",
     "cover": "covers/book-5.jpg",
-    "description": "<p><strong>Từ Tốt Đến Vĩ Đại</strong> đúc kết những nguyên lý quản trị cốt lõi giúp doanh nghiệp tạo bước nhảy vọt bền vững: con người phù hợp trước, chiến lược sau, văn hóa kỷ luật và sự kiên định.</p><p>Ngôn ngữ rõ ràng, nhiều ví dụ thực tiễn, thích hợp cho chủ doanh nghiệp, đội ngũ quản lý và bất kỳ ai muốn nâng tầm công việc của mình.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Đúng người trên đúng chuyến xe, công việc nào rồi cũng đi xa và bền vững.”</p>"
+    "description": "<p><strong>Từ Tốt Đến Vĩ Đại</strong> — <em>Jim Collins</em> đúc kết những nguyên lý giúp một doanh nghiệp và đội nhóm tạo bước nhảy vọt bền vững qua nhiều năm.</p><p><strong>3 nguyên lý nổi bật:</strong><br/>• <strong>Con người phù hợp trước, chiến lược sau:</strong> Đưa đúng người lên đúng chuyến xe.<br/>• <strong>Khái niệm Con Nhím:</strong> Tập trung làm thật xuất sắc điều bạn giỏi nhất và tạo ra giá trị thật.<br/>• <strong>Văn hóa kỷ luật &amp; Bánh đà:</strong> Kiên trì đẩy đều mỗi ngày để tạo đà không thể cản phá.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Đúng người trên đúng chuyến xe, làm ăn uy tín và kỷ luật thì công việc nào cũng đi xa bền vững.”</p>"
   },
   {
     "id": 6,
@@ -568,7 +568,7 @@ window.BOOKS_DATA = [
     ],
     "language": "Tiếng Việt",
     "cover": "covers/book-29.jpg",
-    "description": "<p><strong>Nhà Giả Kim</strong> — <em>Paulo Coelho</em>.</p><p>Chuyến phiêu lưu của chàng chăn cừu Santiago đi tìm kho báu và lắng nghe tiếng gọi của trái tim mình.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Đọc xong hãy thử áp dụng một thói quen nhỏ ngay hôm nay — thay đổi bền vững bắt đầu từ việc đều đặn.”</p>"
+    "description": "<p><strong>Nhà Giả Kim</strong> — <em>Paulo Coelho</em> kể về chuyến hành trình đi tìm kho báu của chàng chăn cừu Santiago, một câu chuyện giản dị nhưng chạm sâu vào trái tim.</p><p><strong>Thông điệp truyền cảm hứng:</strong><br/>• Khi bạn thật lòng mong muốn và kiên trì hành động, cả vũ trụ sẽ chung tay giúp bạn.<br/>• Đừng sợ thất bại hay đi đường vòng — mỗi trải nghiệm đều dạy ta điều cần biết.<br/>• Kho báu quý nhất đôi khi nằm ngay trong hành trình trưởng thành của chính mình.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Giữ tâm sáng, bước đi vững chắc thì dù hành trình dài đến đâu cũng tìm thấy bình an.”</p>"
   },
   {
     "id": 30,
@@ -859,7 +859,7 @@ window.BOOKS_DATA = [
     ],
     "language": "Tiếng Việt",
     "cover": "covers/book-44.jpg",
-    "description": "<p><strong>Đi Tìm Lẽ Sống</strong> — <em>Viktor E. Frankl</em>.</p><p>Thông điệp bất diệt từ bác sĩ tâm thần sống sót qua trại tập trung: ai có một lý do để sống sẽ vượt qua được mọi nghịch cảnh.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Hiểu mình trước khi hiểu người; giữ tâm vững vàng thì đường dài nào cũng đi qua nhẹ nhàng.”</p>"
+    "description": "<p><strong>Đi Tìm Lẽ Sống</strong> — <em>Viktor E. Frankl</em> là cuốn sách phi thường viết từ trải nghiệm sống sót qua nghịch cảnh khắc nghiệt nhất của lịch sử.</p><p><strong>Bài học sâu sắc:</strong><br/>• Người ta có thể lấy đi mọi thứ của bạn, trừ quyền tự do lựa chọn thái độ sống.<br/>• Ai có một lý do đủ lớn để sống sẽ vượt qua được gần như mọi khó khăn.<br/>• Ý nghĩa cuộc sống đến từ công việc có ích, tình yêu thương và lòng dũng cảm.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Nghĩ đến gia đình và những người thương yêu mình, khó khăn nào cũng có sức mạnh vượt qua.”</p>"
   },
   {
     "id": 45,
@@ -976,7 +976,7 @@ window.BOOKS_DATA = [
     ],
     "language": "Tiếng Việt",
     "cover": "covers/book-50.jpg",
-    "description": "<p><strong>Sức Mạnh Của Hiện Tại</strong> — <em>Eckhart Tolle</em>.</p><p>Hướng dẫn sống trọn vẹn trong giây phút hiện tại để giải phóng tâm trí khỏi căng thẳng và muộn phiền.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Hiểu mình trước khi hiểu người; giữ tâm vững vàng thì đường dài nào cũng đi qua nhẹ nhàng.”</p>"
+    "description": "<p><strong>Sức Mạnh Của Hiện Tại</strong> — <em>Eckhart Tolle</em> hướng dẫn cách thoát khỏi vòng xoáy lo âu về tương lai hay tiếc nuối quá khứ để sống trọn vẹn lúc này.</p><p><strong>Thực hành đơn giản mỗi ngày:</strong><br/>• Quan sát suy nghĩ thay vì bị suy nghĩ cuốn đi.<br/>• Quay về với hơi thở sâu mỗi khi thấy căng thẳng hay nóng giận.<br/>• Bình an không ở nơi nào xa — nó có mặt ngay khi bạn thật sự hiện diện ở hiện tại.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Lái xe hay làm việc gì cũng vậy, tập trung trọn vẹn vào hiện tại là bí quyết của sự an toàn và nhẹ lòng.”</p>"
   },
   {
     "id": 51,
@@ -1094,7 +1094,7 @@ window.BOOKS_DATA = [
     ],
     "language": "Tiếng Việt",
     "cover": "covers/book-56.jpg",
-    "description": "<p><strong>Cha Giàu Cha Nghèo</strong> — <em>Robert T. Kiyosaki</em>.</p><p>Bài học kinh điển về tư duy tài sản – tiêu sản và cách để tiền làm việc cho bạn thay vì làm việc cả đời vì tiền.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Tư duy rõ ràng, thực tế, rất hữu ích cho người làm kinh doanh, vận tải và quản lý tài chính gia đình.”</p>"
+    "description": "<p><strong>Cha Giàu Cha Nghèo</strong> — <em>Robert T. Kiyosaki</em> thay đổi hoàn toàn cách hàng triệu người nghĩ về tiền bạc, tài sản và tự do tài chính.</p><p><strong>Điểm cốt lõi cần nhớ:</strong><br/>• Phân biệt rõ <strong>Tài sản</strong> (bỏ tiền vào túi bạn) và <strong>Tiêu sản</strong> (lấy tiền ra khỏi túi bạn).<br/>• Người giàu làm việc để học hỏi kỹ năng và xây dựng tài sản, để tiền tự làm việc cho mình.<br/>• Đầu tư vào kiến thức tài chính luôn mang lại lợi nhuận cao nhất về dài hạn.</p><p><em>Ghi chú cảm nhận — XUÂN HOÀ XE ĐẦU KÉO:</em> “Hiểu rõ dòng tiền vào – ra là bước đầu tiên để làm chủ tài chính thay vì chạy theo cơm áo cả đời.”</p>"
   },
   {
     "id": 57,
